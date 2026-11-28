@@ -83,8 +83,13 @@
     },
     {
       "path": "methods.html",
-      "sha256": "bd34bb02b79feb5e975daaae3f0636bfb55134eb53641e9e8a770755994d92ec",
-      "bytes": 4793
+      "sha256": "20b5785b402e0dcf3e3367841f65b3a57da26454aaad6fef135f8dd63635cdd4",
+      "bytes": 7450
+    },
+    {
+      "path": "MODELS.md",
+      "sha256": "ed73726f694c52f39d534b98fa239c9625d50bbbebf8465c22af516483f38f32",
+      "bytes": 7392
     },
     {
       "path": "pilot/index.html",

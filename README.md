@@ -11,6 +11,8 @@ Its evidence ZIP contains the five registered records and an offline replay
 entry point. The [word graphs](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html)
 describe the original menu and candidate banks using exact clue enumeration.
 
+The [model roster](MODELS.md) lists the GPU and host RAM used by each working checkpoint, the measured C2 pair, and exclusions for the local scored experiment. [Hardware and methods](https://moses-b-alexander.github.io/cincog-experiments/methods.html#model-eligibility)
+
 ## Inspect locally
 
 Open `site/index.html`, or run `python -m http.server 8769 --directory site`

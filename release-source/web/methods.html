@@ -24,7 +24,26 @@
     <section class="intro" id="hardware" aria-labelledby="title">
       <p class="eyebrow">C4 · Methods</p><h1 id="title">Hardware and scoring</h1>
       <p class="lede">The receiver sees a clue and an ordered word menu. Ollama returns one probability per option. The host records the highest-weight word as the guess.</p>
-      <div class="result-strip"><div><small>GPU</small><strong>RTX 4060</strong></div><div><small>Video memory</small><strong>8 GiB</strong></div><div><small>Study machine</small><strong>Windows 11</strong></div></div>
+      <div class="result-strip"><div><small>GPU</small><strong>RTX 4060</strong></div><div><small>Video memory</small><strong>8 GiB</strong></div><div><small>System RAM</small><strong>32 GiB</strong></div><div><small>Study machine</small><strong>Windows 11</strong></div></div>
+    </section><section id="model-eligibility" aria-labelledby="model-title">
+      <h2 id="model-title">Which models fit this machine?</h2>
+      <p>Windows reports 31.86 GiB of usable physical RAM. The cap for scored runs is <b>24 GB of model-only host RAM</b>, shared across resident checkpoints. On November 28, <b>48 of 62</b> checkpoints returned a native 64-word distribution on Ollama 0.40.19. All 48 fit individually.</p>
+      <div class="table-scroll"><table><caption>Selected solo runs · decimal GB</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Model GPU</th><th scope="col">Model host</th><th scope="col">Whole-PC RAM peak</th></tr></thead><tbody>
+      <tr><th scope="row">Clef 27B Q4</th><td>5.47</td><td><b>16.27</b></td><td>31.36</td></tr>
+      <tr><th scope="row">PPLX Decider 27B Q4</th><td>5.43</td><td>14.51</td><td>29.48</td></tr>
+      <tr><th scope="row">D3 27B Q4</th><td>5.20</td><td>14.49</td><td>28.52</td></tr>
+      <tr><th scope="row">Clef 27B Artemis IQ4</th><td>6.33</td><td>10.73</td><td>25.75</td></tr>
+      <tr><th scope="row">PPLX Decider Flash Q4</th><td>4.59</td><td>0.00</td><td>15.97</td></tr>
+      </tbody></table></div>
+      <p>Regular <b>Clef 27B Q4</b> had the highest host spill and qualifies under the cap. The whole-PC peak also includes Windows and other applications.</p>
+      <details><summary>Why 14 other builds sit out</summary><ul class="method-list">
+      <li><b>Unsupported decision format.</b> BioJev 0.8B, 4B and 9B, Jeff 2B, TinyJev, MiniCPM5-2B-Jev, Aurelis v5 and Decisio 35.5B had missing or legacy native decision metadata.</li>
+      <li><b>Missing System One prompt template.</b> Aurelis v6 and original Saina Helm 0.8B.</li>
+      <li><b>Tensor-count mismatch.</b> Saina Helm 2 and Helm 2 Omni reported 320 tensors where the loader expected 326.</li>
+      <li><b>Completion-only interface.</b> OpenThai SystemOne and BEV could not supply the native choice distribution.</li>
+      </ul></details>
+      <details><summary>What happens when C2 uses two models?</summary><p>The pair shares one 24 GB host cap. Two QB agents kept Tev1 and Laya resident together at <b>2.10 GB GPU</b> (1.31 + 0.79) and <b>zero host spill</b>. Whole-PC RAM peaked at 16.16 GB. Check each new pair while both are loaded because model placement and context buffers share the device.</p></details>
+      <p><a href="https://github.com/moses-b-alexander/cincog-experiments/blob/main/MODELS.md">All checkpoints, memory measurements and exclusions</a> · <a href="MODELS.md" download>Download the roster</a></p>
     </section><section><h2>What was measured</h2>
     <ul class="method-list"><li><b>Receiver study.</b> Ollama 0.40.15 returned 45 complete distributions across five models. Each record includes the tag, weight digest and ordered menu. <a href="pilot/records.zip">Download the records</a></li>
     <li><b>Kev walkthrough.</b> Two requests differ only in the displayed letters. The archived trace identifies the model tag. <a href="evidence/provenance.json">Episode provenance</a></li>
