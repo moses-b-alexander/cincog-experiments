@@ -37,6 +37,12 @@
   const example = assignments.find(r => r.clue === 'fish') || assignments[0];
   el('heat-clue').value = example.target + '/' + example.arm;
   el('heat-model').value = products.includes('Kev') ? 'Kev' : products[0];
+  const selectedView=new URLSearchParams(location.search);
+  for (const [id,key] of [['heat-clue','clue'],['heat-model','model'],['heat-k','k']]) {
+    const val=selectedView.get(key);
+    if ([...el(id).options].some(option=>option.value===val)) el(id).value=val;
+  }
+  if (selectedView.get('compare')==='0') el('heat-compare').checked=false;
 
   const ramp = [[34,36,73],[115,52,101],[189,70,88],[239,135,91],[255,227,195]];
   function shade(cell, probability) {
@@ -55,6 +61,8 @@
     const k = Number(el('heat-k').value);
     const area = el('word-heatmaps');
     area.replaceChildren();
+    const query=new URLSearchParams({clue:el('heat-clue').value,model,k:String(k),compare:compare?'1':'0'});
+    el('heat-link').href='?'+query.toString()+'#heatmap';
     el('heat-status').textContent = 'Target · ' + target + '   /   Selected clue · ' +
       assignments.find(r => r.target === target && r.arm === arm).clue;
     for (const product of model === 'All' ? products : [model]) {
@@ -109,6 +117,7 @@
   function plot(){
     const model=el('model').value, kind=el('measure').value;
     const label=el('measure').selectedOptions[0].textContent;
+    el('curve-title').textContent=label;
     const n=decisions.filter(r=>r.arm==='whole'&&(model==='All'||r.product===model)).length;
     el('rank-chart').src=kind+'-'+model+'.svg';
     el('rank-chart').alt=label+' by delivered clue, '+model+', '+n+' responses per arm.';

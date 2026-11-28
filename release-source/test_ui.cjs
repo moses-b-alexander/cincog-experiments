@@ -15,7 +15,32 @@ class Element {
   addEventListener(k,v) { this.handlers[k] = v; }
   click() { if (!this.disabled) this.handlers.click?.({target:this}); }
 }
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'archive.html'), 'utf8');
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const redirect = home.match(/<script>([\s\S]*?)<\/script>/)[1];
+for (const [hash, query, expected] of [
+  ['', '', 'word-graphs.html'],
+  ['', '?bank=parity_default&word=earnings', 'word-graphs.html?bank=parity_default&word=earnings'],
+  ['#decision', '', 'archive.html#decision']
+]) {
+  let destination;
+  vm.runInNewContext(redirect, {location:{hash, search:query, replace:url => { destination=url; }}});
+  assert.equal(destination, expected);
+}
+const pages = ['archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.html'];
+for (const page of pages) {
+  const body = fs.readFileSync(path.join(root, page), 'utf8');
+  const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
+  assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Methods', 'Archive']);
+  for (const [,ref] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^[a-z]+:/i.test(ref)) continue;
+    const [base, anchor] = ref.split('#');
+    const file = base.split('?')[0];
+    const asset = file ? path.resolve(root, path.dirname(page), file) : path.resolve(root, page);
+    assert(fs.existsSync(asset), page+' references missing '+ref);
+    if (anchor) assert(fs.readFileSync(asset,'utf8').includes('id="'+anchor+'"'), page+' references missing anchor '+ref);
+  }
+}
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length, new Set(ids).size, 'duplicate HTML IDs');
 const elements = new Map(ids.map(id => [id, new Element()]));
@@ -56,8 +81,29 @@ vm.runInNewContext(fs.readFileSync(path.join(root,'pilot/results.js'),'utf8'), p
 const offline = JSON.parse(JSON.stringify(pilotContext.window.C4_PILOT));
 assert.deepEqual(offline.bank,pilot.bank);
 assert.deepEqual(offline.decisions,pilot.decisions);
+// A future publication of the disclosed-rule page requires its own complete assets.
+if (fs.existsSync(path.join(root, 'shown/index.html'))) {
+  const disclosed = JSON.parse(fs.readFileSync(path.join(root, 'shown/results.json'), 'utf8'));
+  const disclosedContext = {window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'shown/results.js'), 'utf8'), disclosedContext);
+  assert.deepEqual(JSON.parse(JSON.stringify(disclosedContext.window.C4_SHOWN)), disclosed);
+  assert.equal(disclosed.ordered_words.length, 64);
+  assert(disclosed.decisions.length > 0);
+  assert.equal(new Set(disclosed.decisions.map(row => row.digest)).size, disclosed.decisions.length);
+  for (const row of disclosed.decisions) {
+    assert.deepEqual(new Set(Object.keys(row.probabilities)), new Set(disclosed.ordered_words));
+    assert.equal(row.choice_compatible, ['firewood', 'hardwood'].includes(row.choice));
+    assert.equal(row.exact_recovery, row.choice === 'firewood');
+  }
+}
 assert.match(html, /href="methods.html"/);
-assert.match(methods, /href="data.json"/);
+const roster = JSON.parse(fs.readFileSync(path.join(root, 'decision-checkpoints.json'),'utf8'));
+assert.equal(roster.combined_model_host_limit_bytes, 16_000_000_000);
+assert.equal(roster.combined_model_host_limit_operator, '<');
+assert.equal(new Set(roster.checkpoints.map(row => row.manifest_sha256)).size,47);
+const displayed = methods.match(/<ul class="checkpoint-list">([\s\S]*?)<\/ul>/)[1];
+assert.deepEqual([...displayed.matchAll(/<code>([^<]+)<\/code>/g)].map(m => m[1]),roster.checkpoints.map(row => row.tag));
+assert.match(methods, /strictly below 16 GB/);
 assert.match(methods, /id="dark-palette"/);
 vm.runInContext(fs.readFileSync(path.join(root, 'app.js'), 'utf8'), context);
 const el = id => elements.get(id);
@@ -99,16 +145,6 @@ for (const row of el('bars').children) {
 }
 assert.equal(JSON.stringify(window.CINCOG_DATA), original, 'inspection mutated original data');
 assert.equal(window.CINCOG_DATA.c4.anchor, 'C4/C/alternating');
-for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-  const ref = match[1];
-  if (ref.startsWith('#')) assert(elements.has(ref.slice(1)), 'broken anchor: ' + ref);
-  else if (!/^[a-z]+:/.test(ref)) {
-    const [file, fragment] = ref.split('#');
-    const asset = path.join(root, file);
-    assert(fs.existsSync(asset), 'missing local asset: ' + file);
-    if (fragment) assert(fs.readFileSync(asset, 'utf8').includes('id="' + fragment + '"'), 'missing anchor: ' + ref);
-  }
-}
 // Start with a previously saved dark setting, then return to the system preference.
 const systemMedia = 'screen and (prefers-color-scheme: dark)';
 const palette = el('dark-palette');

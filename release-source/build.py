@@ -45,6 +45,11 @@ def main():
     a = parser.parse_args()
     # No deletes: each build starts in a new directory, preserving previous candidates.
     require(not a.output.exists(), 'Choose a new output directory; previous builds are preserved.')
+    shown = HERE / 'web' / 'shown'
+    if (shown / 'index.html').is_file():
+        assets = ('results.js', 'results.json', 'coverage.json', 'records.zip')
+        missing = [name for name in assets if not (shown / name).is_file()]
+        require(not missing, 'Rule-shown page lacks referenced evidence: ' + ', '.join(missing))
     a.output.mkdir(parents=True)
     site, kit = a.output / 'site', a.output / 'reproduce'
     site.mkdir(); kit.mkdir()

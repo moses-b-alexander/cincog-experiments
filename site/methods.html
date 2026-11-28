@@ -10,24 +10,49 @@
   <script src="theme.js"></script>
 </head>
 <body>
-  <a class="skip" href="#hardware">Skip to the methods</a>
+  <a class="skip" href="#methods">Skip to the methods</a>
   <header class="masthead">
     <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a>
     <div class="masthead-tools">
-      <nav aria-label="Research pages"><a href="index.html">Overview</a><a href="pilot/index.html">Receiver study</a><a href="word-graphs.html">Word graphs</a><a href="methods.html" aria-current="page">Methods</a></nav>
+      <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
       <label class="theme-control" id="theme-control" hidden>Theme
         <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
     </div>
   </header>
-  <main class="methods-page">
-    <section class="intro" id="hardware" aria-labelledby="title">
-      <p class="eyebrow">C4 · Methods</p><h1 id="title">Hardware and scoring</h1>
-      <p class="lede">The receiver sees a clue and an ordered word menu. Ollama returns one probability per option. The host records the highest-weight word as the guess.</p>
+  <main id="methods" class="methods-page">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">C4 · Missing Letters</p><h1 id="title">Methods</h1>
+      <p class="lede">The host selects a target, retains the scheduled letters, and shows receiver C the clue and an ordered menu. C returns a probability for every word. The three planned studies vary what C can learn from the clue.</p>
+    </section>
+    <section id="studies" aria-labelledby="studies-title"><h2 id="studies-title">What was measured</h2>
+      <p>The following comparisons are planned. B is absent throughout. The host keeps the target private and applies the rule.</p>
+      <ol class="method-list">
+        <li><b>Six letters · rule disclosure.</b> C chooses among 32 words. Delete the first pair (letters retained 3–6), middle pair (1, 2, 5, 6), or last pair (1–4). For each target and deletion, compare the identical clue and ordered menu with the active rule shown and hidden. Measure how much probability moves to compatible words and how C divides it among survivors. For REAL with the middle pair deleted, REVEAL, REPEAL and REDIAL all fit.</li>
+        <li><b>Eight letters · halves.</b> For each matched target, label the letters retained as 1–8 (whole word), 1–4 (first four), or 5–8 (last four). The rule is always shown. Compare the target’s probability and exact recovery under each half with its whole-word control.</li>
+        <li><b>Eight letters · alternating positions.</b> For each matched target, label the letters retained as 1–8 (whole word), 1, 3, 5, 7 (odd), or 2, 4, 6, 8 (even). The rule is always shown. Compare each partial clue with the whole word on the same menu.</li>
+      </ol>
+      <p>Targets are matched within each study. The published default halves and alternating menus share nine of their 64 words. A comparison across those menus can reflect both the retained letters and the other options presented.</p>
+      <p>The <a href="archive.html">archive</a> records the conditions and outcomes of earlier experiments. The <a href="word-graphs.html">word graphs</a> enumerate compatible words and rules under independent uniform draws.</p>
+    </section>
+    <section id="metrics"><h2>How to read a score</h2>
+      <dl class="metric-defs">
+        <dt>Exact recovery and target probability</dt><dd>Exact recovery counts whether the returned highest-weight word equals the target. The target’s native probability gives its chance of selection if a word were drawn from the returned distribution. Keep the returned choice and any tied maxima.</dd>
+        <dt>Compatible mass</dt><dd>Add the probabilities of every word that can produce the clue. With a shown rule, apply that rule alone. With a hidden rule, take the union over possible deletions and count each word once.</dd>
+        <dt>Share among survivors</dt><dd>Divide each compatible word’s probability by the total compatible mass. Show its original probability alongside its share. A zero total makes the share undefined.</dd>
+        <dt>Paired change</dt><dd>For disclosure, subtract hidden from shown target probability. For the eight-letter studies, subtract whole-word from partial-clue probability. Report percentage points and the number of complete pairs. The disclosure change in bits is log₂(<i>p</i><sub>shown</sub> / <i>p</i><sub>hidden</sub>) for the target. A single zero yields a signed infinite change and two zeros leave it undefined.</dd>
+        <dt>Target surprisal and Brier score</dt><dd>Surprisal is −log₂ of target probability, infinite at zero. A uniform 32-word menu gives five bits and a 64-word menu gives six. The multiclass Brier score sums squared differences between all word probabilities and the one-hot target. Zero is perfect.</dd>
+        <dt>Rank and concentration</dt><dd>The archived pilot’s rank curve shows the fraction of targets within the first <i>k</i> places. It ranks the returned choice first among tied maxima and uses menu order for remaining ties. Top-<i>k</i> mass sums the <i>k</i> largest probabilities in each reply.</dd>
+        <dt>Distance between distributions</dt><dd>Align probabilities by word. Total variation is half the sum of absolute probability differences. Jensen–Shannon divergence averages each distribution’s KL divergence to their midpoint, using base-2 logarithms.</dd>
+        <dt>Denominators</dt><dd>Report scheduled observations, attempts including retries, admitted replies and complete matched pairs. Each admitted observation contributes once. Count failures and issued requests with unknown outcomes separately from valid replies assigning the target zero probability.</dd>
+      </dl>
+    </section>
+    <section id="hardware"><h2>Hardware</h2>
       <div class="result-strip"><div><small>GPU</small><strong>RTX 4060</strong></div><div><small>Video memory</small><strong>8 GiB</strong></div><div><small>System RAM</small><strong>32 GiB</strong></div><div><small>Study machine</small><strong>Windows 11</strong></div></div>
-    </section><section id="model-eligibility" aria-labelledby="model-title">
+    </section>
+    <section id="model-eligibility" aria-labelledby="model-title">
       <h2 id="model-title">Which models fit this machine?</h2>
-      <p>Windows reports 31.86 GiB of usable physical RAM. The cap for scored runs is <b>24 GB of model-only host RAM</b>, shared across resident checkpoints. On November 28, <b>48 of 62</b> checkpoints returned a native 64-word distribution on Ollama 0.40.19. All 48 fit individually.</p>
+      <p>This PC typically uses about 16 GB of system RAM before inference. Combined model spill into system RAM must stay <b>strictly below 16 GB</b> (16,000,000,000 bytes). From a single Ollama residency snapshot, sum <code>size − size_vram</code> across distinct resident models. GPU allocation is reported separately.</p>
       <div class="table-scroll"><table><caption>Selected solo runs · decimal GB</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Model GPU</th><th scope="col">Model host</th><th scope="col">Whole-PC RAM peak</th></tr></thead><tbody>
       <tr><th scope="row">Clef 27B Q4</th><td>5.47</td><td><b>16.27</b></td><td>31.36</td></tr>
       <tr><th scope="row">PPLX Decider 27B Q4</th><td>5.43</td><td>14.51</td><td>29.48</td></tr>
@@ -35,26 +60,67 @@
       <tr><th scope="row">Clef 27B Artemis IQ4</th><td>6.33</td><td>10.73</td><td>25.75</td></tr>
       <tr><th scope="row">PPLX Decider Flash Q4</th><td>4.59</td><td>0.00</td><td>15.97</td></tr>
       </tbody></table></div>
-      <p>Regular <b>Clef 27B Q4</b> had the highest host spill and qualifies under the cap. The whole-PC peak also includes Windows and other applications.</p>
+      <p>In the November 28 equipment check, <b>48 of 62</b> shortlisted builds returned a native distribution on a 64-word menu. <b>47 checkpoints are approved</b> under the current limit, including all four Artemis builds. Regular Clef 27B Q4 and its serving aliases are excluded because its measured host spill was 16,273,805,146 bytes. Its Artemis build spilled 10.73 GB. The largest approved solo measurement was PPLX Decider 27B at 14.51 GB.</p>
       <details><summary>Why 14 other builds sit out</summary><ul class="method-list">
       <li><b>Unsupported decision format.</b> BioJev 0.8B, 4B and 9B, Jeff 2B, TinyJev, MiniCPM5-2B-Jev, Aurelis v5 and Decisio 35.5B had missing or legacy native decision metadata.</li>
       <li><b>Missing System One prompt template.</b> Aurelis v6 and original Saina Helm 0.8B.</li>
       <li><b>Tensor-count mismatch.</b> Saina Helm 2 and Helm 2 Omni reported 320 tensors where the loader expected 326.</li>
       <li><b>Completion-only interface.</b> OpenThai SystemOne and BEV could not supply the native choice distribution.</li>
       </ul></details>
-      <details><summary>What happens when C2 uses two models?</summary><p>The pair shares one 24 GB host cap. Two QB agents kept Tev1 and Laya resident together at <b>2.10 GB GPU</b> (1.31 + 0.79) and <b>zero host spill</b>. Whole-PC RAM peaked at 16.16 GB. Check each new pair while both are loaded because model placement and context buffers share the device.</p></details>
-      <p><a href="https://github.com/moses-b-alexander/cincog-experiments/blob/main/MODELS.md">All checkpoints, memory measurements and exclusions</a> · <a href="MODELS.md" download>Download the roster</a></p>
-    </section><section><h2>What was measured</h2>
-    <ul class="method-list"><li><b>Receiver study.</b> Ollama 0.40.15 returned 45 complete distributions across five models. Each record includes the tag, weight digest and ordered menu. <a href="pilot/records.zip">Download the records</a></li>
-    <li><b>Kev walkthrough.</b> Two requests differ only in the displayed letters. The archived trace identifies the model tag. <a href="evidence/provenance.json">Episode provenance</a></li>
-    <li><b>Word graphs.</b> The host enumerates every word and rule with uniform independent probabilities. Each displayed fraction is an ideal reader’s probability. <a href="banks.json">Menus and counts</a></li></ul>
-    </section><section><h2>Reading a score</h2><dl class="metric-defs">
-    <dt>Rank CDF at k</dt><dd>Fraction of targets found in the first k positions. At k = 1 this is exact recovery.</dd>
-    <dt>Top-k mass</dt><dd>Sum of the k largest probabilities, averaged across responses. Its complement is the omitted mass.</dd>
-    <dt>Target surprisal</dt><dd>−log₂ of the probability assigned to the true word. A uniform guess from 64 words costs six bits.</dd>
-    <dt>Multiclass Brier score</dt><dd>Sum of squared errors over the full menu against a one-hot target. Zero is perfect.</dd>
-    <dt>Total variation</dt><dd>Half the summed absolute difference between two distributions. In the Kev example, 4.475% of the mass moves.</dd>
-    <dt>Jensen–Shannon divergence</dt><dd>Mean KL divergence to the midpoint distribution. The <b>base</b> and <b>bsln</b> replies differ by 0.002242 bits. Both hide the active rule. <a href="data.json">Comparison JSON</a></dd></dl>
+      <details><summary>What happens when C2 uses two models?</summary><p>The combined spill must stay below the same 16 GB limit. Two QB agents kept Tev1 and Laya resident together at <b>2.10 GB GPU</b> (1.31 + 0.79) and <b>zero host spill</b>. Whole-PC RAM peaked at 16.16 GB. Check each new pair while both are loaded because model placement and context buffers share the device.</p></details>
+      <details id="approved-checkpoints"><summary>All 47 approved checkpoints</summary>
+        <p>Each entry represents one canonical model digest. JAD used its qualified 8K context.</p>
+        <ul class="checkpoint-list">
+        <li><code>aminroudaki/decisio-gemma-tuned:q4_k_m</code></li>
+        <li><code>aminroudaki/decisio-gemma:q4_k_m</code></li>
+        <li><code>aminroudaki/decisio-v3:q4_k_m</code></li>
+        <li><code>ASymptOmatik/d3-q4_K_M:27b</code></li>
+        <li><code>clef-flash:9b-q8_0</code></li>
+        <li><code>d1-omni:600m-bf16</code></li>
+        <li><code>d1-omni:600m-q8_0</code></li>
+        <li><code>d1:3b-q8_0</code></li>
+        <li><code>d3:2b-q8_0</code></li>
+        <li><code>d3:4b-q8_0</code></li>
+        <li><code>d3:9b-q8_0</code></li>
+        <li><code>FrontiersMind/lumma-fev-27b-v2:latest</code></li>
+        <li><code>FrontiersMind/lumma-fev-4b-v2:latest</code></li>
+        <li><code>Gabriel382/biolaya-systemone:421m</code></li>
+        <li><code>hal-x/thx-02:q4_k_m</code></li>
+        <li><code>hf.co/fxoz/pplx-decider-flash-v1.3-GGUF:Q4_K_M</code></li>
+        <li><code>kev:0.8b-bf16</code></li>
+        <li><code>kev:0.8b-q8_0</code></li>
+        <li><code>kev:4b-bf16</code></li>
+        <li><code>kev:4b-q4_K_M</code></li>
+        <li><code>kev:4b-q8_0</code></li>
+        <li><code>kev:9b-bf16</code></li>
+        <li><code>kev:9b-q4_K_M</code></li>
+        <li><code>kev:9b-q8_0</code></li>
+        <li><code>laya:322m-multilingual-bf16</code></li>
+        <li><code>laya:421m-english-bf16</code></li>
+        <li><code>laya:421m-typed-decisions-bf16</code></li>
+        <li><code>milkey/jad:7b-a1b-Q8_0</code></li>
+        <li><code>mrscratchcat22/aurelis:2b-v1.5</code></li>
+        <li><code>mrscratchcat22/aurelis:2b-v7</code></li>
+        <li><code>mrscratchcat22/aurelis:2b-v8</code></li>
+        <li><code>nimble-v3:9b-bf16</code></li>
+        <li><code>nimble-v3:9b-q4_K_M</code></li>
+        <li><code>nimble-v3:9b-q8_0</code></li>
+        <li><code>nimble:9b-bf16</code></li>
+        <li><code>nimble:9b-q4_K_M</code></li>
+        <li><code>nimble:9b-q8_0</code></li>
+        <li><code>pplx-decider:27b-q4_K_M</code></li>
+        <li><code>tev1:0.8b-bf16</code></li>
+        <li><code>tev1:0.8b-q8_0</code></li>
+        <li><code>tev1:4b-bf16</code></li>
+        <li><code>tev1:4b-q4_K_M</code></li>
+        <li><code>tev1:4b-q8_0</code></li>
+        <li><code>turintech/clef-artemis:iq4_xs</code></li>
+        <li><code>turintech/clef-flash-artemis:iq4_xs</code></li>
+        <li><code>turintech/kev-27b-artemis:iq4_xs</code></li>
+        <li><code>turintech/pplx-decider-27b-artemis:q4_k_s</code></li>
+        </ul>
+      </details>
+      <p><a href="MODELS.md" download>Download the full roster and memory measurements</a> · <a href="decision-checkpoints.json" download>Download canonical tags and SHA-256 digests</a></p>
     </section><section><h2>Menu and context limits</h2>
     <ul class="method-list"><li>The native endpoint returned all 64 options on the qualified checkpoints. Text length, tokenization and the loaded context limit which menus fit. <a href="https://docs.ollama.com/capabilities/decision">Decision API</a></li>
     <li>The earlier study allocated 73,728 tokens for Kev 0.8B, 4,096 for D3 2B/4B, and 2,048 for Kev 4B/9B. These are run-specific allocations. <a href="https://docs.ollama.com/context-length">Context settings</a></li>

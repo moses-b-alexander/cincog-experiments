@@ -4,8 +4,8 @@ The November 28, 2026 equipment check offered each receiver the same 64 words, t
 
 ## Selection for the scored experiment
 
-- **The local cap is 24 GB of model-only host RAM** (24,000,000,000 bytes). Add the host allocations of all checkpoints resident at the same time. GPU allocations and memory used by Windows or other applications are tracked separately.
-- **All 48 working checkpoints qualify individually.** Regular Clef 27B Q4_K_M had the highest measured host spill at **16.27 GB**, with **5.47 GB on GPU**. Whole-PC RAM rose from 14.61 to 31.36 GB. Clef 27B Artemis IQ4_XS used 10.73 GB of host RAM. PPLX and D3 27B Q4 also qualify at 14.51 and 14.49 GB, respectively.
+- **Combined model spill into system RAM must stay below 16 GB** (strictly less than 16,000,000,000 bytes). Windows and other applications typically use about 16 GB before inference on this 32 GiB PC. The RTX 4060 has a separate 8 GiB of video memory. Apply the limit to the host portion of the resident model allocations.
+- **47 of the 48 working checkpoints are approved for local experiments.** Skip regular `clef:27b-q4_K_M` on this PC, including serving aliases for those weights. It passed the native check and spilled **16.27 GB** (16,273,805,146 bytes) into host RAM, exceeding the local limit. It used **5.47 GB** on GPU and whole-PC RAM peaked at **31.36 GB**. Clef 27B Artemis IQ4_XS stays in the suite at 10.73 GB host spill and 25.75 GB whole-PC peak. PPLX and D3 27B Q4 also stay in the suite.
 - **14 builds are excluded from the scored experiment.** Their decision interface, package format, prompt template or tensor layout prevented a usable native reply. The exact tags and reasons appear under technical exclusions.
 
 Eligibility describes future runs. The earlier five-model receiver pilot used Ollama 0.40.15 and produced 45 scored distributions. The November 28 qualification checked hardware fit and native responses.
@@ -14,9 +14,9 @@ Eligibility describes future runs. The earlier five-model receiver pilot used Ol
 
 The Windows 11 machine has **32 GiB of system RAM** and an **RTX 4060 with 8 GiB of video memory**. Windows reported 31.86 GiB of usable physical RAM (34.21 decimal GB). Table values are decimal GB. GPU allocation and host spill are Ollama’s resident model allocations after the reply. Whole-system RAM includes Windows and other applications and was sampled approximately every 250 ms. Shorter peaks may fall between samples.
 
-**C2 with two checkpoints.** The pair shares one 24 GB host cap. Two QB instances using Tev1 0.8B Q8 and Laya 421M Typed BF16 were resident together. Their GPU allocations added to **2.10 GB** (1.31 + 0.79), with **0.00 GB** of combined model host spill. Whole-machine use peaked at 16.16 GB RAM and 3.58 GB GPU. In C4, two agent instances shared one D1 3B Q8 checkpoint and one 3.27 GB GPU allocation. For a new C2 pairing, read both host allocations from the same residency snapshot. Contexts, buffers and placement on the shared GPU can change each model’s spill.
+**C2 with two checkpoints.** Both checkpoints together must stay below 16 GB of host spill. Two QB instances using Tev1 0.8B Q8 and Laya 421M Typed BF16 were resident together. Their GPU allocations added to **2.10 GB** (1.31 + 0.79), with **0.00 GB** of combined model host spill. Whole-machine use peaked at 16.16 GB RAM and 3.58 GB GPU. In C4, two agent instances shared one D1 3B Q8 checkpoint and one 3.27 GB GPU allocation. For a new C2 pairing, read both host allocations from the same residency snapshot. Contexts, buffers and placement on the shared GPU can change each model’s spill.
 
-To check the cap, sum `size - size_vram` for the experiment’s resident model entries from the same Ollama `/api/ps` response. Count a shared model entry once. The sum must be at most 24,000,000,000 bytes.
+To check the cap, sum `size - size_vram` for the experiment’s resident model entries from the same Ollama `/api/ps` response. Count a shared model entry once. The sum must be strictly less than 16,000,000,000 bytes. Use the unrounded byte counts. An allocation equal to the limit is ineligible.
 
 ## Single-checkpoint measurements
 
@@ -27,7 +27,7 @@ To check the cap, sum `size - size_vram` for the experiment’s resident model e
 | `aminroudaki/decisio-v3:q4_k_m` | 6.10 | 3.71 | 19.06 | Eligible |
 | `ASymptOmatik/d3-q4_K_M:27b` | 5.20 | 14.49 | 28.52 | Eligible |
 | `clef-flash:9b-q8_0` | 5.51 | 6.27 | 21.75 | Eligible |
-| `clef:27b-q4_K_M` | 5.47 | 16.27 | 31.36 | Eligible |
+| `clef:27b-q4_K_M` | 5.47 | 16.27 | 31.36 | Skip on this PC |
 | `d1-omni:600m-bf16` | 3.08 | 0.00 | 16.14 | Eligible |
 | `d1-omni:600m-q8_0` | 2.78 | 0.00 | 16.07 | Eligible |
 | `d1:3b-q8_0` | 3.27 | 0.00 | 15.03 | Eligible |

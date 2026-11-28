@@ -101,8 +101,28 @@ main { max-width:74rem; }
 .result-strip small { color:var(--muted); font-size:.875rem; }
 .chart-reading { border-left:3px solid var(--q); padding:.2rem .75rem; }
 .method-list { padding-left:1.25rem; }
+.checkpoint-list { columns: 2 20rem; padding-left:1.25rem; }
+.checkpoint-list li { break-inside:avoid; overflow-wrap:anywhere; }
+.masthead nav a[aria-current=location] { border-bottom-color:var(--p); font-weight:700; }
 .metric-defs { display:grid; grid-template-columns:minmax(8rem,1fr) 2.8fr; }
 .metric-defs dt,.metric-defs dd { margin:0; padding:.65rem .5rem; border-top:1px solid var(--line); }
 .methods-page { max-width:62rem; }
+.prediction-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+.shown-page .weight-figure { background:var(--panel); padding:1rem 1.2rem; margin:.8rem 0; }
+.weight-figure figcaption { font-weight:700; margin-bottom:.8rem; }
+.prediction-row { display:grid; grid-template-columns: minmax(6rem,auto) minmax(1.5rem,1fr) 4.5rem; align-items:center; gap:.5rem; padding:.28rem 0; }
+.prediction-row i { height:.65rem; background:var(--surface); }
+.prediction-row b { display:block; height:100%; background:var(--chart-rule); }
+.prediction-row b.valid-word { background:var(--p); }
+.prediction-row strong { text-align:right; font-size:.85rem; font-variant-numeric:tabular-nums; }
+.shown-page .chart-reading { margin:1.15rem 0 .4rem; font-weight:650; }
+.shown-page h1 { font-size:clamp(2.6rem,4.8vw,3.9rem); max-width:100%; }
+.shown-page>section.intro { padding:2.1rem 0 1.8rem; }
+.study-preview { display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.study-preview p { max-width:56ch; }
+@media(max-width:750px){.study-preview{display:block}}
+.shown-page .plot-controls select { max-width:100%; }
+.shown-page .plot-controls label { max-width:100%; }
+@media(max-width:750px){.prediction-grid{grid-template-columns:1fr;gap:0}}
 .graph-page .graph-examples { display:flex; flex-wrap:wrap; gap:.4rem 1rem; font-size:.9rem; color:var(--muted); }
 @media(max-width:720px){.lead-grid{grid-template-columns:1fr}.lead-grid h1{max-width:18ch}.masthead-tools{gap:.6rem 1rem}.metric-defs{grid-template-columns:1fr}.metric-defs dd{border-top:0;padding-top:0}.metric-defs dt{padding-bottom:.15rem}}

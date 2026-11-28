@@ -1,17 +1,8 @@
-# Cincog · C4 word experiment
+# Cincog · Missing Letters
 
-Inspect what sender A chose, what receiver C could see, and how two different
-clues changed the probabilities assigned to all 64 words. The page contains
-the recorded decisions and an offline reproduction kit.
-[Open the interactive walkthrough](https://moses-b-alexander.github.io/cincog-experiments/)
+[Word graphs](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html) lets you explore which words share the same clue and which letters each rule retains. The [Methods page](https://moses-b-alexander.github.io/cincog-experiments/methods.html) describes the three planned studies, their metrics, and the approved checkpoints on the local machine.
 
-The [five-product receiver pilot](https://moses-b-alexander.github.io/cincog-experiments/pilot/)
-compares whole words, first halves and last halves on three matched targets.
-Its evidence ZIP contains the five registered records and an offline replay
-entry point. The [word graphs](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html)
-describe the original menu and candidate banks using exact clue enumeration.
-
-The [model roster](MODELS.md) lists the GPU and host RAM used by each working checkpoint, the measured C2 pair, and exclusions for the local scored experiment. [Hardware and methods](https://moses-b-alexander.github.io/cincog-experiments/methods.html#model-eligibility)
+The [Archive](https://moses-b-alexander.github.io/cincog-experiments/archive.html) collects the five-model pilot, the recorded Kev walkthrough with its offline replay kit, and the status of the paused disclosed-half collection. The [roster](MODELS.md) gives measured GPU and host RAM allocations for all qualified models.
 
 ## Inspect locally
 

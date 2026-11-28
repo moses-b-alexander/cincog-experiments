@@ -6,6 +6,10 @@
   function fill(id,items){el(id).replaceChildren(...items.map(([v,l])=>new Option(l,v)))}
   const current=()=>banks.find(b=>b.id===el('bank-choice').value);
   const styles = {first:1, last:2, odd:3, even:4, delete_first:1, delete_middle:3, delete_last:2};
+  const retained = {
+    first: '1–4', last: '5–8', odd: '1, 3, 5, 7', even: '2, 4, 6, 8',
+    delete_first: '3–6', delete_middle: '1, 2, 5, 6', delete_last: '1–4'
+  };
   function mark(rule) {
     const symbol = node('i','');
     symbol.className = 'rule-mark rule-' + styles[rule];
@@ -99,7 +103,7 @@
       heading.append(mark(r),document.createTextNode(clue));
       heading.title=labels[r];
       heading.setAttribute('aria-label',clue+' · '+labels[r]);
-      card.append(heading);
+      card.append(heading, node('p',labels[r]+' · Letters retained '+retained[r]));
       wordList(card,'Rule shown',known.map(w=>({w,rs:[r]})),known.length);
       wordList(card,'Rule hidden',sources,count);
       details.append(card);

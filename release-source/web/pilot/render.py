@@ -15,6 +15,12 @@ import numpy as np
 
 ARMS = {"whole":"Whole word", "elide_second":"First half", "elide_first":"Last half"}
 PRODUCTS = ("Laya", "Kev", "D3", "Tev1", "Nimble")
+PILOT_MODELS = dict(zip(PRODUCTS, ("laya:421m-english-bf16", "kev:0.8b-q8_0", "d3:2b", "tev1:4b-q4_K_M", "nimble:9b-q4_K_M")))
+TARGETS = ("baseline", "snowdrop", "starfish")
+BANK_SHA256 = "029acfb0747b8d0539885e7619069a7ef47e1e8926fc38e777b7e5ebb57d646f"
+SCHEMA_SHA256 = "6c612ca3b3f23dcbdfd40d8ad0d62f8af5822355fb63c0737d3c4f6462d0afe4"
+INSTRUCTION = ("A chooses a word. C receives one of these clues: all eight letters; the first four letters; "
+               "the last four letters. C chooses a word from the same bank. Recovery succeeds when both choices match exactly.")
 PALETTE = ("#182e4b","#127970","#ce612e")
 plt.rcParams.update({"svg.fonttype":"none","svg.hashsalt":"c4-half-study","font.size":11,
                      "axes.spines.top":False,"axes.spines.right":False,"text.color":"#243548",
@@ -27,24 +33,98 @@ def save(fig, out, name):
     lines=path.read_bytes().splitlines()
     path.write_bytes(b"\n".join(line.rstrip() for line in lines)+b"\n")
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def unique_keys(pairs):
+    values = dict(pairs)
+    require(len(values) == len(pairs), "Duplicate JSON field")
+    return values
+
+def choose_word(word):
+    return {"action": "choose_word", "args": {"word": word}}
+
+def same_json(left, right):
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+def pilot_state(role, clue=None):
+    observation = {"role": role, "possible_deliveries": list(ARMS)}
+    if clue is not None:
+        observation["fragment"] = clue
+    return {"role": role, "observation": observation,
+            "objective": {"metric": "exact_recovery", "direction": "maximize", "horizon": 1}}
+
+def check_attempt(decision, state):
+    attempt, = decision["attempts"]
+    request = dict(attempt["request"])
+    schema = json.dumps(request.pop("schema"), sort_keys=True, separators=(",", ":")).encode()
+    require(hashlib.sha256(schema).hexdigest() == SCHEMA_SHA256, "Changed pilot action schema")
+    require(same_json(request, {**state, "instruction": INSTRUCTION, "attempt": 1}), "Changed participant view")
+    require(json.loads(attempt["raw"], object_pairs_hook=unique_keys) == decision["action"],
+            "Admitted decision differs from the raw command")
+
+def receiver_reply(wire, model, clue):
+    body = wire["body"]
+    bank = list(body["questions"]["decision"]["criteria"])
+    encoded = json.dumps(bank, separators=(",", ":")).encode()
+    require(hashlib.sha256(encoded).hexdigest() == BANK_SHA256, "Changed pilot menu or order")
+    expected = {
+        "model": model,
+        "state": pilot_state("C", clue),
+        "questions": {"decision": {"type": "choice", "instructions": INSTRUCTION, "criteria": dict.fromkeys(bank)}},
+    }
+    require(same_json(body, expected) and wire["status"] == 200, "Receiver request or status differs from the pilot design")
+    reply = json.loads(wire["response"], object_pairs_hook=unique_keys)
+    require(reply["model"] == model and set(reply["answers"]) == {"decision"} and "error" not in reply,
+            "Wrong native model or answer")
+    answer = reply["answers"]["decision"]
+    probs = answer["probabilities"]
+    require(answer["type"] == "choice" and isinstance(probs, dict) and set(probs) == set(bank), "Incomplete choice menu")
+    require(all(type(p) in (int, float) and 0 <= p <= 1 for p in (*probs.values(), answer["confidence"])),
+            "Invalid native probability or confidence")
+    require(math.isclose(math.fsum(probs.values()), 1, rel_tol=0, abs_tol=1e-6), "Probability mass differs from one")
+    selected = answer["choice"]
+    require(selected in probs and probs[selected] == max(probs.values()), "Choice differs from the reported maximum")
+    require(selected == wire["selected_option"] == wire["reported_choice"] and model == wire["resolved_model"],
+            "Choice or model differs from the receipt")
+    require(same_json(probs, wire["probabilities"]) and same_json(answer["confidence"], wire["confidence"]),
+            "Stored weights or confidence differ from the native reply")
+    return bank, probs, selected
+
 def rows_from(product, path):
-    record=json.loads(path.read_bytes())
+    record = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+    receiver = record["config"]["entry"]["agents"]["C"]
+    model = PILOT_MODELS[product]
+    require(receiver["model"] == model and receiver["kind"] == "systemone" and receiver["selection"] == "argmax",
+            "Product, checkpoint or selection differs from the pilot")
+    trials = record["trials"]
+    require([t["id"] for t in trials] == [f"half_pilot/{n}" for n in range(1, 4)], "Changed trial schedule")
     rows=[]
-    for trial in record["trials"]:
-        target=trial["result"]["word"]
-        for arm in ARMS:
-            wire,=trial["receipts"][arm]["C"]
-            clue=wire["body"]["state"]["observation"]["fragment"]
-            assert wire["status"]==200 and clue=={"whole":target,"elide_second":target[:4],"elide_first":target[4:]}[arm]
-            bank=list(wire["body"]["questions"]["decision"]["criteria"])
-            response=json.loads(wire["response"])["answers"]["decision"]
-            probs=response["probabilities"]
-            assert len(bank)==64 and set(probs)==set(bank)
-            assert all(math.isfinite(x) and x>=0 for x in probs.values())
-            assert math.isclose(sum(probs.values()),1,abs_tol=1e-6)
-            selected=wire["selected_option"]
-            assert response["choice"]==selected==trial["result"]["arms"][arm]["guess"]
-            assert probs[selected]==max(probs.values())
+    for index, (trial, target) in enumerate(zip(trials, TARGETS)):
+        decisions = trial["decisions"]
+        require([d["id"] for d in decisions] == ["C4/A", *("C4/C/" + arm for arm in ARMS)], "Changed decision schedule")
+        require(all(d["status"] == "accepted" for d in decisions), "Pilot decision was not accepted")
+        require(trial["result"]["word"] == target and decisions[0]["action"] == choose_word(target), "Changed assigned target")
+        require(set(trial["result"]["arms"]) == set(ARMS) and set(trial["receipts"]) == {"shared", *ARMS},
+                "Changed pilot conditions")
+        check_attempt(decisions[0], pilot_state("A"))
+        shared = trial["receipts"]["shared"]
+        require(set(shared) == {"A"}, "Unexpected participant in shared stream")
+        sender, = shared["A"]
+        require(same_json(sender["binding"], {"kind": "callable", "seed": index, "factory": "scheduled_sender"}) and
+                same_json({"request": sender["request"], "raw": sender["raw"]}, decisions[0]["attempts"][0]),
+                "Sender receipt differs from scheduled decision")
+        for arm, decision in zip(ARMS, decisions[1:]):
+            stream = trial["receipts"][arm]
+            require(set(stream) == {"C"}, "Unexpected participant in receiver stream")
+            wire, = stream["C"]
+            clue = {"whole": target, "elide_second": target[:4], "elide_first": target[4:]}[arm]
+            check_attempt(decision, pilot_state("C", clue))
+            bank, probs, selected = receiver_reply(wire, model, clue)
+            result = trial["result"]["arms"][arm]
+            require(decision["action"] == choose_word(selected) and result["guess"] == selected and
+                    result["fragment"] == clue and result["score"] is (selected == target), "Recorded outcome disagrees with reply")
             ordered=sorted(bank,key=lambda w:(-probs[w],w!=selected))
             p=probs[target]
             rows.append({"product":product,"tag":wire["body"]["model"],"trial":trial["id"],
@@ -140,6 +220,12 @@ if __name__=="__main__":
     parser.add_argument("records",type=Path)
     parser.add_argument("out",type=Path)
     args=parser.parse_args()
-    records=({"Kev":args.records} if args.records.is_file()
-             else {name:args.records/(name+".json") for name in PRODUCTS})
+    if args.records.is_file():
+        model = json.loads(args.records.read_bytes())["config"]["entry"]["agents"]["C"]["model"]
+        name = next((name for name, tag in PILOT_MODELS.items() if tag == model), None)
+        if name is None:
+            parser.error("checkpoint is outside the registered pilot")
+        records = {name: args.records}
+    else:
+        records = {name: args.records/(name+".json") for name in PRODUCTS}
     render(records,args.out)

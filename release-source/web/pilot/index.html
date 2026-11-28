@@ -3,9 +3,9 @@
 <link rel="stylesheet" id="dark-palette" href="../dark.css" media="screen and (prefers-color-scheme: dark)"><script src="../theme.js"></script><script defer src="results.js"></script><script defer src="view.js"></script></head>
 <body><a class="skip" href="#study">Skip to results</a><header class="masthead">
 <a class="brand" href="../index.html">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a>
-<div class="masthead-tools"><nav aria-label="Research pages"><a href="../index.html">Overview</a><a href="../pilot/index.html" aria-current="page">Receiver study</a><a href="../word-graphs.html">Word graphs</a><a href="../methods.html">Methods</a></nav>
+<div class="masthead-tools"><nav aria-label="Research pages"><a href="../word-graphs.html">Word graphs</a><a href="../methods.html">Methods</a><a href="../archive.html" aria-current="location">Archive</a></nav>
 <label class="theme-control" id="theme-control" hidden>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
-<main id="study" class="pilot-page"><section class="intro"><p class="eyebrow">C4 · Observed receiver decisions</p><h1>Whole word or half?</h1>
+<main id="study" class="pilot-page"><section class="intro"><p class="eyebrow">Archive · Receiver pilot</p><h1>Whole word or half?</h1>
 <p class="lede">Five models, three matched targets, 64 possible answers. The host delivered the letters and withheld the active rule.</p>
 <div id="headline" class="result-strip" aria-label="Exact recoveries by delivery"></div>
 <nav class="section-links" aria-label="Study figures"><a href="#heatmap">Word probabilities</a><a href="#ranks">Rank CDF</a><a href="#bits">Target surprisal</a><a href="records.zip">Download records</a></nav></section>
@@ -17,13 +17,13 @@
 <label class="compare-toggle"><input type="checkbox" id="heat-compare" checked> Compare rules for this target</label></div>
 <p id="heat-status" aria-live="polite"></p><div class="heat-scale" aria-hidden="true"><span>0%</span><i></i><span>100%</span></div>
 <div id="word-heatmaps"></div>
-<p class="small">Percentages use the full menu. “Other” adds the probability outside the displayed ranks.</p>
+<p class="small">Percentages use the full menu. “Other” adds the probability outside the displayed ranks. <a id="heat-link" href="#heatmap">Link to this heatmap</a></p>
 <noscript><p>The interactive heatmap needs JavaScript. The full vectors are in <a href="results.json">the results file</a>.</p></noscript>
 <details><summary>Average target probability and exact recoveries</summary>
 <p>Each cell averages the three probabilities assigned to the correct word.</p>
 <figure><img src="target-heatmap.svg" alt="Heatmap of mean true-word probability by model and clue. A numerical table follows the figure."></figure>
 <div class="table-scroll"><table><thead><tr><th>Model</th><th>Clue</th><th>Mean target weight</th><th>Correct / trials</th><th>Mean Brier</th></tr></thead><tbody id="cells"></tbody></table></div></details></section>
-<section id="ranks"><h2>Target rank CDF</h2>
+<section id="ranks"><h2 id="curve-title">Target rank CDF</h2>
 <p>At rank k, the curve counts how often the target appeared among the first k words. Switch to cumulative mass to see how much probability those positions held.</p>
 <div class="plot-controls"><label>Model <select id="model"><option>All</option></select></label>
 <label>Measure <select id="measure"><option value="target_cdf">Target rank CDF</option><option value="top_k_mass">Cumulative probability mass</option></select></label></div>
