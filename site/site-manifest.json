@@ -93,8 +93,8 @@
     },
     {
       "path": "methods.html",
-      "sha256": "a0376e9cbd55abb45d72ef8deb6e070bc66bec907de67ab746fe7b5623819c68",
-      "bytes": 15833
+      "sha256": "8a69c0c764fff33de993286291a25ef4cdee20a5a390ff0a73d210e780a0f85d",
+      "bytes": 25053
     },
     {
       "path": "MODELS.md",
@@ -217,6 +217,36 @@
       "bytes": 6990
     },
     {
+      "path": "protocol/dist-first-four.json",
+      "sha256": "fa20ea477bfed722a4681cf5b6daabefe189748d0f46b1c9b8012baa499f1a03",
+      "bytes": 1593
+    },
+    {
+      "path": "protocol/dsrs-odd-positions.json",
+      "sha256": "ad12d236693998831013b1aaaac96a88cae3dbf71454f69683a77544ab9148a5",
+      "bytes": 1595
+    },
+    {
+      "path": "protocol/qwen-tool-names.csv",
+      "sha256": "03905da87c580558d9e13b5fd2742fd8937d3a60ea1d63f207967f78878a8137",
+      "bytes": 5107
+    },
+    {
+      "path": "protocol/real-hidden.json",
+      "sha256": "39d873d9cf9debff81f2e2040c40e741989ee5983089dc4048debda896bc7302",
+      "bytes": 1019
+    },
+    {
+      "path": "protocol/real-middle-reply.json",
+      "sha256": "0099a4c978e9e323cdea53c283a5afec2647a6d85fcc1fb96d524c226d82283b",
+      "bytes": 1425
+    },
+    {
+      "path": "protocol/real-middle-shown.json",
+      "sha256": "47bd02c62da72714ea01bccd39ca52581c65e9734799631c9904143e3e69216d",
+      "bytes": 1041
+    },
+    {
       "path": "styles.css",
       "sha256": "8cce5875a4c06aeeb03a426763af3c71e65be81073a34a50c182a9717c0ff388",
       "bytes": 16182
@@ -260,6 +290,31 @@
       "path": "theme.js",
       "sha256": "56dad35bafe695b8249924a5047b05b5458f9e23d3228da0f9ba9ead48dfe573",
       "bytes": 1211
+    },
+    {
+      "path": "timing/collection-clock.json",
+      "sha256": "236df79d784d760c78743236efd0ff2aa8c7560d77eafd7afdfcd2acff593683",
+      "bytes": 137
+    },
+    {
+      "path": "timing/panel_timings.py",
+      "sha256": "82d6f3874cef2dd4c6c8712e4f85233b8fffe839356df06be31c7093347f407a",
+      "bytes": 11547
+    },
+    {
+      "path": "timing/timings-by-condition.csv",
+      "sha256": "bb9678af55f6ee09b262bdcc3b52293ce68cee2e9c3282bae1e60a52764e21f7",
+      "bytes": 360092
+    },
+    {
+      "path": "timing/timings-by-setup.csv",
+      "sha256": "efa9a2856cc58437692a33a1e1bac9cd719b56fe1a25dbee945d3f389ec06ceb",
+      "bytes": 48309
+    },
+    {
+      "path": "timing/timings.md",
+      "sha256": "97aeb58c4aa64a1d84bbe91c5b289d601b78eae2f488b58328451cf1a383391f",
+      "bytes": 15262
     },
     {
       "path": "word-graphs.html",
