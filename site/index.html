@@ -4,7 +4,8 @@
   <title>Missing Letters · Cincog</title>
   <script>
     // Old links to a section of the original walkthrough still open that section.
-    const page = location.hash ? 'archive.html' : 'word-graphs.html';
+    const graphSection = !location.hash || location.hash === '#observed' || location.hash === '#explore';
+    const page = graphSection ? 'word-graphs.html' : 'archive.html';
     location.replace(page + location.search + location.hash);
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=word-graphs.html"></noscript>

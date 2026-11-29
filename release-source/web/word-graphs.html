@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word graphs · Cincog</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pilot/study.css"><link rel="stylesheet" href="graphs.css">
-<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)"><script src="theme.js"></script><script src="banks.js" defer></script><script src="graphs.js" defer></script></head>
+<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)"><script src="theme.js"></script><script src="banks.js" defer></script><script src="graphs.js" defer></script><link rel="stylesheet" href="observed.css"><script src="observed.js" defer></script></head>
 <body><a class="skip" href="#explore">Skip to graph</a><header class="masthead"><a class="brand" href="index.html">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a>
-<div class="masthead-tools"><nav aria-label="Research pages"><a href="word-graphs.html" aria-current="page">Word graphs</a><a href="methods.html">Methods</a><a href="archive.html">Archive</a></nav><label class="theme-control" id="theme-control" hidden>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
+<div class="masthead-tools"><nav aria-label="Research pages"><a href="word-graphs.html" aria-current="page">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html">Archive</a></nav><label class="theme-control" id="theme-control" hidden>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <main class="graph-page" id="explore"><section class="intro"><p class="eyebrow">C4 · Word banks</p><h1>One clue, several words</h1><p class="lede">Choose a word to see which other words can produce the same clue. Each line connects two possible sources of a clue.</p>
 <div class="graph-controls"><label>Rule family <select id="family"></select></label><label>Word bank <select id="bank-choice"></select></label><label>Show connections <select id="graph-rule"></select></label><label>Focus word <select id="focus"></select></label></div>
 <div class="graph-examples"><span id="bank-purpose"></span><a href="?bank=six32&amp;word=surety">SURE · pair deletion</a><a href="?bank=parity_default&amp;word=earnings">EARNINGS · alternating letters</a></div>
@@ -16,4 +16,30 @@
 <div class="result-strip"><div><small>Ideal recovery · hidden</small><strong>51 / 96</strong></div><div><small>Ideal recovery · shown</small><strong>84 / 96</strong></div><div><small>Narrowed to several words</small><strong>20 / 96</strong></div></div>
 <p>Across nine clues, revealing the deletion helps while leaving several words possible. With <b>SURE</b> and “delete last pair,” both <b>surety</b> and <b>surest</b> fit.</p></div>
 <details><summary>Bank construction and vocabulary</summary><p id="bank-notes"></p><p><a href="https://github.com/hermitdave/FrequencyWords">Subtitle word frequencies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Frequency data license</a></p></details>
-<p><a href="banks.json">Complete menus, connections and diagnostics (JSON)</a> · <a href="bank-design.zip">Design evidence and six-letter bound verifier</a> · <a href="archive.html">Archived experiments</a></p></section></main></body></html>
+<p><a href="banks.json">Complete menus, connections and diagnostics (JSON)</a> · <a href="bank-design.zip">Design evidence and six-letter bound verifier</a> · <a href="archive.html">Archived experiments</a></p></section><section id="observed" aria-labelledby="observed-title">
+  <h2 id="observed-title">Observed decisions</h2>
+  <p>Compare what each checkpoint chose and how much probability it assigned to the target and to all words compatible with its clue. For a hidden-rule decision, the table identifies the host’s mask. C saw the clue and the possible rules.</p>
+  <!--suite-full-panel-->
+  <div id="suite-controls" hidden>
+    <div class="graph-controls">
+      <label>Study <select id="suite-study"></select></label>
+      <label>Target <select id="suite-target"></select></label>
+      <label>Letters retained <select id="suite-arm"></select></label>
+      <label>Rule disclosure <select id="suite-disclosure"></select></label>
+    </div>
+    <details class="suite-models"><summary id="suite-model-summary">Choose checkpoints</summary>
+      <div class="suite-presets"><button type="button" id="suite-all">All checkpoints</button><button type="button" id="suite-five">Original five</button><button type="button" id="suite-none">Clear selection</button></div>
+      <fieldset><legend>Checkpoints to compare</legend><div id="suite-models"></div></fieldset>
+    </details>
+    <p id="suite-denominator" role="status"></p>
+    <details id="suite-pairs"><summary>Matched comparisons</summary><p>Each comparison includes selected checkpoints and targets with at least one arm in the current view. A change requires an admitted reply for both arms.</p>
+      <div class="table-scroll"><table><caption>Mean changes across complete pairs in percentage points</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Complete / scheduled pairs</th><th scope="col">Target</th><th scope="col">Compatible set</th></tr></thead><tbody id="suite-pair-rows"></tbody></table></div>
+    </details>
+    <div class="table-scroll" tabindex="0" aria-label="Decisions, scroll horizontally on small screens"><table id="suite-table">
+      <caption id="suite-caption">Scheduled decisions</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Target · clue</th><th scope="col">Letters retained · disclosure</th><th scope="col">Choice</th><th scope="col">Target probability</th><th scope="col">Compatible mass</th><th scope="col">Evidence</th></tr></thead><tbody id="suite-rows"></tbody></table></div>
+    <div class="suite-pages"><button type="button" id="suite-prev">Previous rows</button><span id="suite-page" aria-live="polite"></span><button type="button" id="suite-next">Next rows</button></div>
+    <section id="suite-detail" aria-labelledby="suite-detail-title" hidden><h3 id="suite-detail-title" tabindex="-1"></h3><div id="suite-detail-body"></div></section>
+  </div>
+  <p id="suite-loading" role="status">Loading the recorded decisions…</p><noscript><p>The full results and coverage are available below as JSON.</p></noscript>
+  <p class="suite-downloads"><a href="suite/results.json">Full outcomes, vectors and paired comparisons</a> · <a href="suite/coverage.json">Coverage, attempts and failures</a> · <a href="suite/records.zip" download>Download offline replay and receipts</a> · <a href="suite/morning.md">Run report</a> · <a href="suite/redo.json">Unresolved rows</a> · <a href="suite/checksums.json">Checksums</a> · <a href="methods.html#studies">Methods</a></p>
+</section></main></body></html>

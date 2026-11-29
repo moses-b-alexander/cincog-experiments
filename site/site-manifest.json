@@ -13,8 +13,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "e33356f22239182b64f88db4cc17e7cd7d8bdfea14e3a327c3f4f5611f8d0f76",
-      "bytes": 8543
+      "sha256": "8ee7394234e312b11c02ae7780b968924a364c9651625a9b3c5f1c8739fa362c",
+      "bytes": 8601
     },
     {
       "path": "bank-design.zip",
@@ -88,13 +88,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "8973d16dfff95e45f4a09453c7aca97bda5a41e6509f20cb090040f47286b34e",
-      "bytes": 620
+      "sha256": "7a286204a60d44c729e85cca049c0de663bc2dffdf2ed95378049cee22f95db5",
+      "bytes": 725
     },
     {
       "path": "methods.html",
-      "sha256": "29764b4f9f3590ae5114e367d72f067f051b75b119c4419fe230195609552c27",
-      "bytes": 13107
+      "sha256": "a0376e9cbd55abb45d72ef8deb6e070bc66bec907de67ab746fe7b5623819c68",
+      "bytes": 15833
     },
     {
       "path": "MODELS.md",
@@ -102,9 +102,19 @@
       "bytes": 7769
     },
     {
+      "path": "observed.css",
+      "sha256": "d848db4e523b9f924e1eee24ba9514ad7db80082de6c4b08fb64c7b115508f01",
+      "bytes": 2627
+    },
+    {
+      "path": "observed.js",
+      "sha256": "a021df999f0aea83b4018be5382ee6609d6c2365d8afe6eaf0efa48b7415e371",
+      "bytes": 15775
+    },
+    {
       "path": "pilot/index.html",
-      "sha256": "fabcb469c999bdf8d7df7101b74f3da8491f51a59820044173cc68fe3e6710a7",
-      "bytes": 5234
+      "sha256": "9f5c86620dcc7d39f574c9b00885c766a79516236b1cc47b31ff1c874ed65969",
+      "bytes": 5295
     },
     {
       "path": "pilot/records.zip",
@@ -212,14 +222,49 @@
       "bytes": 16182
     },
     {
+      "path": "suite/checksums.json",
+      "sha256": "1ff6abc6a50a01c7548dd63aa07903bf29e4a7b047d18d736879ffdd73baa6df",
+      "bytes": 436
+    },
+    {
+      "path": "suite/coverage.json",
+      "sha256": "a1032700fd9dcd88dc2fee51ed07a017e703e8b6d3fe5feea6078163f45fc139",
+      "bytes": 1126706
+    },
+    {
+      "path": "suite/morning.md",
+      "sha256": "b7a2cf777fd4566e4a73282a2f89ea22c812387286e61bc0e0792dabf29e5b3c",
+      "bytes": 2724
+    },
+    {
+      "path": "suite/observations.js",
+      "sha256": "31c69cb1b2c8b1421abf44107f677b477d6487aae46f97fcfd91954392f36848",
+      "bytes": 5319567
+    },
+    {
+      "path": "suite/records.zip",
+      "sha256": "aabb94a99dbd3f8f37a682f1dd4337b5ff714ff91868de9fdbad7c8806a9b47d",
+      "bytes": 6318393
+    },
+    {
+      "path": "suite/redo.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "suite/results.json",
+      "sha256": "6548c20776e1b6eb3178963fa5bb148f1ae13cbbe6af7b2c58b9baf53bc3e8b7",
+      "bytes": 5251906
+    },
+    {
       "path": "theme.js",
       "sha256": "56dad35bafe695b8249924a5047b05b5458f9e23d3228da0f9ba9ead48dfe573",
       "bytes": 1211
     },
     {
       "path": "word-graphs.html",
-      "sha256": "6b25378caf6e1f1cdbc32d67161ec0ddaa476056cde574880b03e4ed02771fc4",
-      "bytes": 4514
+      "sha256": "4944b671095baeb6759e7642d01ad22824395061d2fd75f5abbb942908f6454c",
+      "bytes": 8903
     }
   ]
 }

@@ -21,6 +21,7 @@ const redirect = home.match(/<script>([\s\S]*?)<\/script>/)[1];
 for (const [hash, query, expected] of [
   ['', '', 'word-graphs.html'],
   ['', '?bank=parity_default&word=earnings', 'word-graphs.html?bank=parity_default&word=earnings'],
+  ['#observed', '', 'word-graphs.html#observed'],
   ['#decision', '', 'archive.html#decision']
 ]) {
   let destination;
@@ -31,7 +32,7 @@ const pages = ['archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.
 for (const page of pages) {
   const body = fs.readFileSync(path.join(root, page), 'utf8');
   const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
-  assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Methods', 'Archive']);
+  assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Observed decisions', 'Methods', 'Archive']);
   for (const [,ref] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^[a-z]+:/i.test(ref)) continue;
     const [base, anchor] = ref.split('#');
@@ -40,6 +41,33 @@ for (const page of pages) {
     assert(fs.existsSync(asset), page+' references missing '+ref);
     if (anchor) assert(fs.readFileSync(asset,'utf8').includes('id="'+anchor+'"'), page+' references missing anchor '+ref);
   }
+}
+const suiteRoot = path.join(root, 'suite');
+const suiteData = JSON.parse(fs.readFileSync(path.join(suiteRoot, 'results.json')));
+const coverage = JSON.parse(fs.readFileSync(path.join(suiteRoot, 'coverage.json')));
+const suiteContext = {window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(suiteRoot, 'observations.js'), 'utf8'), suiteContext);
+const embedded = structuredClone(suiteContext.window.C4_OBSERVATIONS);
+for (const field of ['run_id','menus','outcomes','contrasts','diagnostics'])
+  assert.deepEqual(embedded.results[field], suiteData[field], 'offline dataset differs: '+field);
+assert.equal(embedded.coverage.run_id,coverage.run_id);
+assert.deepEqual(embedded.coverage.failures,coverage.failures);
+assert.deepEqual(embedded.coverage.attempts,coverage.attempts.map(({source_row,attempt,issued})=>({source_row,attempt,issued})));
+assert.equal(coverage.overall.planned,1739);
+assert.equal(coverage.overall.admitted, suiteData.outcomes.filter(r => Array.isArray(r.probabilities)).length);
+assert.equal(new Set(suiteData.outcomes.map(r => r.canonical_sha256)).size,47);
+const graphPage = fs.readFileSync(path.join(root, 'word-graphs.html'), 'utf8');
+const fullPanel = graphPage.match(/<section class="suite-readout"[^>]*>([\s\S]*?)<\/section>/);
+if (suiteData.run_id === 'full-47-native' && coverage.overall.pending === 0) {
+  assert(fullPanel, 'terminal registered suite lacks full-roster readout');
+  const rowById = new Map(suiteData.outcomes.map(row => [row.row,row]));
+  const pairs = suiteData.contrasts.filter(c => c.contrast === 'shown_minus_hidden' && c.complete);
+  const changed = pairs.filter(c => rowById.get(c.left_row).correct !== rowById.get(c.right_row).correct);
+  const gained = changed.filter(c => rowById.get(c.left_row).correct).length;
+  assert(fullPanel[1].includes(`Across ${pairs.length} matched checkpoint–word cases`));
+  assert(fullPanel[1].includes(`changed ${gained} incorrect answers to correct ones and ${changed.length-gained} correct answers to incorrect ones`));
+} else {
+  assert.equal(fullPanel, null, 'full-panel readout leaked into a different or unfinished suite');
 }
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length, new Set(ids).size, 'duplicate HTML IDs');

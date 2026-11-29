@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import zipfile
 
+import suite_export
 from verify import ARMS, c4_data, require
 
 HERE = Path(__file__).resolve().parent
@@ -42,7 +43,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('wheel', 'c4', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument("--suite", type=Path, default=HERE / "web" / "suite",
+                        help="Directory holding the reviewed public Missing Letters export")
     a = parser.parse_args()
+    roster = json.loads((HERE / "web/decision-checkpoints.json").read_bytes())
+    result, coverage, suite_assets = suite_export.validate(a.suite, roster)
+    require(coverage["overall"]["pending"] == 0, "Study rows are still pending; use the final export for publication")
     # No deletes: each build starts in a new directory, preserving previous candidates.
     require(not a.output.exists(), 'Choose a new output directory; previous builds are preserved.')
     shown = HERE / 'web' / 'shown'
@@ -76,7 +82,8 @@ def main():
         for label, arm in zip(('p', 'q'), ARMS)
     }
     data = {'c4': c4, 'release': '0.1.1', 'runtime_version': '0.1.0'}
-    shutil.copytree(HERE / 'web', site, dirs_exist_ok=True)
+    shutil.copytree(HERE / 'web', site, dirs_exist_ok=True, ignore=shutil.ignore_patterns('suite'))
+    suite_export.render(suite_assets, site, result, coverage)
     (site / 'data.js').write_text('window.CINCOG_DATA = ' + json.dumps(data, ensure_ascii=True, allow_nan=False)
                                 .replace('<', '\\u003c') + ';\n', encoding='utf8')
     write(site / 'data.json', data)
@@ -98,9 +105,13 @@ def main():
     copy(HERE / 'deploy-pages.yml', repo / '.github/workflows/pages.yml')
     copy(HERE / 'PUBLISH.md', repo / 'README.md')
     copy(HERE / 'web/MODELS.md', repo / 'MODELS.md')
-    for name in ('build.py', 'verify.py', 'replay_offline.py', 'test_ui.cjs', 'README.md'):
+    for name in ('build.py', 'verify.py', 'replay_offline.py', 'test_ui.cjs', 'README.md', 'suite_export.py'):
         copy(HERE / name, repo / 'release-source' / name)
-    shutil.copytree(HERE / 'web', repo / 'release-source/web')
+    shutil.copytree(HERE / 'web', repo / 'release-source/web', ignore=shutil.ignore_patterns('suite'))
+    suite_source = repo / 'release-source/web/suite'
+    suite_source.mkdir()
+    for name, content in suite_assets.items():
+        (suite_source / name).write_bytes(content)
     copy(HERE / 'deploy-pages.yml', repo / 'release-source/deploy-pages.yml')
     copy(HERE / 'PUBLISH.md', repo / 'release-source/PUBLISH.md')
     zip_tree(repo, a.output / 'cincog-v0.1.1-github-pages.zip')
