@@ -93,8 +93,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "9c5c4876d5548a02c67d8f3dc3a7a2a8270354de6cf1bfbe903fc530293c773f",
-      "bytes": 10254
+      "sha256": "de50890465cdcbc4d1b5b1c7ba2d769c52bfc7ac1b01afcabd0f89d6cacf16cd",
+      "bytes": 10262
     },
     {
       "path": "bank-design.zip",
@@ -188,8 +188,8 @@
     },
     {
       "path": "methods.html",
-      "sha256": "e499d14715a7564dd15974259eb1bc4089fc597b643dbca314679d2527908e6d",
-      "bytes": 25833
+      "sha256": "ecf7b6b9a4cddce7f00373e8b8072cd42d52561be137b65e1fd3ad4e1a31b90b",
+      "bytes": 25841
     },
     {
       "path": "MODELS.md",
@@ -208,8 +208,8 @@
     },
     {
       "path": "pilot/index.html",
-      "sha256": "27fc197df13c6f78bc245bb4f3dcab46055196c78e656821a5580614b20dc727",
-      "bytes": 5763
+      "sha256": "f25bb1e49c535a1587ca8290fbc3cefa7e76f5bbce8acca1e9cf1c75d22cd72b",
+      "bytes": 5771
     },
     {
       "path": "pilot/records.zip",
@@ -383,8 +383,8 @@
     },
     {
       "path": "theme.js",
-      "sha256": "1ec386920cc8e223e944709d49c246b28a51af244075ab271cfd25711dd8b1ce",
-      "bytes": 2064
+      "sha256": "27dfc4b55c20a3ca4baa963083461a62a04b5cfcec5d0340ad9e1b28d4da61da",
+      "bytes": 2134
     },
     {
       "path": "timing/collection-clock.json",
@@ -413,8 +413,8 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "97ef8aff73a33f12b0c4f90ed210969e9e2cded8ec221be2acca8e640e4223ab",
-      "bytes": 9368
+      "sha256": "be939aec2020d78612827eb0ba8ef3bc0a6e8cb2927a102fb291a8ea43c62085",
+      "bytes": 9376
     }
   ]
 }

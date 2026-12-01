@@ -191,6 +191,8 @@ const themeDocument = new Element();
 themeDocument.getElementById = document.getElementById;
 themeDocument.documentElement = {dataset: {}};
 const appearanceWindow = new Element();
+let afterPageShow;
+appearanceWindow.setTimeout = callback => { afterPageShow = callback; };
 function loadTheme(localStorage) {
   palette.media = systemMedia;
   theme.value = font.value = 'system';
@@ -224,6 +226,11 @@ assert.equal(font.value, 'mono');
 assert.equal(themeDocument.documentElement.dataset.font, 'mono');
 storage.clear();
 appearanceWindow.handlers.pageshow({persisted: true});
+// Browsers can restore the previous entry's form values after dispatching pageshow.
+font.value = 'serif';
+theme.value = 'light';
+afterPageShow();
+assert.equal(theme.value, 'system');
 assert.equal(font.value, 'system');
 assert.equal(themeDocument.documentElement.dataset.font, 'system');
 
