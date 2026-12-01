@@ -1,5 +1,5 @@
 (() => {
-  const {banks,labels}=window.C4_BANKS;
+  const {banks,labels}=window.MISSING_LETTERS_GRAPH || window.C4_BANKS;
   const el=id=>document.getElementById(id);
   const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
   const svg=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
@@ -119,25 +119,26 @@
       scroll.scrollLeft=focusX-scroll.clientWidth/2;
     }
   }
-  function bank(){
+  function bank(rule = 'hidden', word = '') {
     const b=current();fill('graph-rule',[['hidden','Rule hidden'],['shown','Same rule'],...b.rules.map(r=>[r,labels[r]])]);
-    fill('focus',[['','All words'],...[...b.words].sort().map(w=>[w,w])]);render();
+    fill('focus',[['','All words'],...[...b.words].sort().map(w=>[w,w])]);
+    if (['hidden','shown',...b.rules].includes(rule)) el('graph-rule').value=rule;
+    if (b.words.includes(word)) el('focus').value=word;
+    render();
   }
-  function family(){fill('bank-choice',banks.filter(b=>b.family===el('family').value).map(b=>[b.id,b.name]));bank()}
+  function fillBanks(){fill('bank-choice',banks.filter(b=>b.family===el('family').value).map(b=>[b.id,b.name]))}
   fill('family',[...new Set(banks.map(b=>b.family))].map(f=>[f,f]));
-  el('family').addEventListener('change',family);el('bank-choice').addEventListener('change',bank);
+  el('family').addEventListener('change',()=>{fillBanks();bank()});
+  el('bank-choice').addEventListener('change',()=>bank());
   el('reset-graph').addEventListener('click',reset);
   el('network').addEventListener('click',reset);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && !el('reset-graph').disabled) reset()});
-  el('graph-rule').addEventListener('change',render);el('focus').addEventListener('change',render);family();
+  el('graph-rule').addEventListener('change',render);el('focus').addEventListener('change',render);
   const query=new URLSearchParams(location.search);
   const linked=banks.find(b=>b.id===query.get('bank')) || banks.find(b=>b.id==='six32');
-  if(linked){
-    el('family').value=linked.family;family();el('bank-choice').value=linked.id;bank();
-    const word=query.size ? query.get('word') : 'surety';
-    if(linked.words.includes(word))el('focus').value=word;
-    if(['hidden','shown',...linked.rules].includes(query.get('rule')))el('graph-rule').value=query.get('rule');
-    render();
-  }
+  el('family').value=linked.family;
+  fillBanks();
+  el('bank-choice').value=linked.id;
+  bank(query.get('rule'), query.size ? query.get('word') : 'surety');
   linkReady = true;
 })();

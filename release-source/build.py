@@ -29,6 +29,20 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
+def write_graph_data(site):
+    """Publish only the bank fields the interactive graph reads."""
+    data = json.loads((site / 'banks.json').read_bytes())
+    fields = ('id', 'family', 'name', 'purpose', 'notes', 'words', 'rules', 'clues',
+              'positions', 'labels', 'metrics', 'disclosure_bits', 'ideal_recovery')
+    banks = []
+    for bank in data['banks']:
+        graph = {key: bank[key] for key in fields if key in bank}
+        graph['edges'] = [{key: edge[key] for key in ('a', 'b', 'same')} for edge in bank['edges']]
+        banks.append(graph)
+    payload = json.dumps({'labels': data['labels'], 'banks': banks}, separators=(',', ':'), allow_nan=False)
+    (site / 'graph-data.js').write_bytes(('window.MISSING_LETTERS_GRAPH=' + payload + ';\n').encode('utf8'))
+
+
 def zip_tree(folder, destination):
     with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in sorted(folder.rglob('*')):
@@ -83,6 +97,7 @@ def main():
     }
     data = {'c4': c4, 'release': '0.1.1', 'runtime_version': '0.1.0'}
     shutil.copytree(HERE / 'web', site, dirs_exist_ok=True, ignore=shutil.ignore_patterns('suite'))
+    write_graph_data(site)
     suite_export.render(suite_assets, site, result, coverage)
     (site / 'data.js').write_text('window.CINCOG_DATA = ' + json.dumps(data, ensure_ascii=True, allow_nan=False)
                                 .replace('<', '\\u003c') + ';\n', encoding='utf8')

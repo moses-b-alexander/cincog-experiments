@@ -1,12 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word graphs · Cincog</title><link rel="stylesheet" href="styles.css?v=2"><link rel="stylesheet" href="pilot/study.css"><link rel="stylesheet" href="graphs.css">
-<link rel="stylesheet" href="appearance.css">
-<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)"><script src="theme.js?v=2"></script><script src="banks.js" defer></script><script src="graphs.js" defer></script><link rel="stylesheet" href="observed.css"><script src="observed.js" defer></script></head>
-<body><a class="skip" href="#explore">Skip to graph</a><header class="masthead"><div class="site-identity"><a class="portfolio-return" href="https://moses-b-alexander.github.io/"><span aria-hidden="true">←</span> Portfolio</a>
-      <a class="brand" href="index.html">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a></div>
-<div class="masthead-tools"><nav aria-label="Research pages"><a href="word-graphs.html" aria-current="page">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html">Archive</a></nav><div class="appearance-controls"><label class="theme-control" id="theme-control" hidden>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <label class="theme-control" id="font-control" hidden>Font <select id="font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div></div></header>
-<main class="graph-page" id="explore"><section class="intro"><p class="eyebrow">C4 · Word banks</p><h1>One clue, several words</h1><p class="lede">Choose a word to see which other words can produce the same clue. Each line connects two possible sources of a clue.</p>
+<title>Missing Letters · Word graphs · Cincog</title><link rel="stylesheet" href="styles.css?v=3"><link rel="stylesheet" href="pilot/study.css"><link rel="stylesheet" href="graphs.css">
+<link rel="stylesheet" href="appearance.css?v=3">
+<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)"><script src="theme.js?v=2"></script><script src="graph-data.js" defer></script><script src="graphs.js?v=3" defer></script><link rel="stylesheet" href="observed.css"><script src="observed.js?v=3" defer></script></head>
+<body><a class="skip" href="#explore">Skip to graph</a><header class="global-header">
+  <div class="global-bar">
+    <nav class="global-links" aria-label="Main navigation">
+      <a href="https://moses-b-alexander.github.io/">About</a>
+      <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Doctoral thesis</a>
+      <a href="index.html" aria-current="location">Cincog</a>
+      <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
+    </nav>
+    <div class="appearance-controls" role="group" aria-label="Appearance">
+      <label id="theme-control" hidden>Theme
+        <select id="theme">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
+      <label id="font-control" hidden>Font
+        <select id="font">
+          <option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+  <div class="case-bar">
+    <span class="case-name">Missing Letters</span>
+    <nav aria-label="Research pages"><a href="word-graphs.html" aria-current="page">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html">Archive</a></nav>
+  </div>
+<main class="graph-page" id="explore"><section class="intro"><p class="eyebrow">Missing Letters · Word banks</p><h1>One clue, several words</h1><p class="lede">Choose a word to see which other words can produce the same clue. Each line connects two possible sources of a clue.</p>
 <div class="graph-controls"><label>Rule family <select id="family"></select></label><label>Word bank <select id="bank-choice"></select></label><label>Show connections <select id="graph-rule"></select></label><label>Focus word <select id="focus"></select></label></div>
 <div class="graph-examples"><span id="bank-purpose"></span><a href="?bank=six32&amp;word=surety">SURE · pair deletion</a><a href="?bank=parity_default&amp;word=earnings">EARNINGS · alternating letters</a></div>
 <div class="graph-workspace"><div class="graph-canvas">
@@ -43,6 +65,6 @@
     <div class="suite-pages"><button type="button" id="suite-prev">Previous rows</button><span id="suite-page" aria-live="polite"></span><button type="button" id="suite-next">Next rows</button></div>
     <section id="suite-detail" aria-labelledby="suite-detail-title" hidden><h3 id="suite-detail-title" tabindex="-1"></h3><div id="suite-detail-body"></div></section>
   </div>
-  <p id="suite-loading" role="status">Loading the recorded decisions…</p><noscript><p>The full results and coverage are available below as JSON.</p></noscript>
+  <p id="suite-loading" hidden role="status">Loading the recorded decisions…</p><noscript><p>The full results and coverage are available below as JSON.</p></noscript>
   <p class="suite-downloads"><a href="suite/results.json">Full outcomes, vectors and paired comparisons</a> · <a href="suite/coverage.json">Coverage, attempts and failures</a> · <a href="suite/records.zip" download>Download offline replay and receipts</a> · <a href="suite/morning.md">Run report</a> · <a href="suite/redo.json">Unresolved rows</a> · <a href="suite/checksums.json">Checksums</a> · <a href="methods.html#studies">Methods</a></p>
 </section></main></body></html>

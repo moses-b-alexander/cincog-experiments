@@ -1,12 +1,114 @@
 <!doctype html>
-<html lang="en"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Missing Letters · Cincog</title>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cincog studies how communication changes decisions. Explore the Missing Letters experiment and planned cases in software engineering and football.">
+  <title>Cincog · Communication in Coordinated Games</title>
   <script>
-    // Old links to a section of the original walkthrough still open that section.
-    const graphSection = !location.hash || location.hash === '#observed' || location.hash === '#explore';
-    const page = graphSection ? 'word-graphs.html' : 'archive.html';
-    location.replace(page + location.search + location.hash);
+    // Bookmarks from the former walkthrough still open their selected experiment.
+    const homeSections = ['#home', '#executive-summary', '#missing-letters', '#planned-cases'];
+    const graphSection = ['#observed', '#explore'].includes(location.hash);
+    const graphQuery = /[?&](bank|word|rule)=/.test(location.search);
+    if (graphSection || (!location.hash && graphQuery)) {
+      location.replace('word-graphs.html' + location.search + location.hash);
+    } else if (location.hash && !homeSections.includes(location.hash)) {
+      location.replace('archive.html' + location.search + location.hash);
+    }
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=word-graphs.html"></noscript>
-</head><body><a href="word-graphs.html">Open Word graphs</a> · <a href="archive.html">Open the archive</a> · <a href="https://moses-b-alexander.github.io/">Return to portfolio</a></body></html>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="appearance.css?v=3">
+  <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
+  <script src="theme.js?v=2"></script>
+  <style>
+    .home-intro, .home-case, .planned-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(2rem,5vw,5rem); }
+    .home-intro { padding-block:clamp(3rem,7vw,6rem); align-items:center; }
+    .home-intro h1 { margin:0; }
+    .home-intro .expansion { margin:.4rem 0 0; color:var(--muted); font-size:1.15rem; }
+    .home-intro h2 { font-size:1.45rem; }
+    .home-page p { max-width:58ch; }
+    .clue-example { padding:clamp(1rem,2.5vw,2rem); margin:0; border:1px solid var(--line); border-block-start:4px solid var(--p); border-radius:.35rem; background:var(--panel); }
+    .clue-example figcaption { font-weight:650; }
+    .clue-pairs { display:grid; grid-template-columns:auto auto 1fr; align-items:center; gap:.5rem 1rem; margin:1.2rem 0; font:600 clamp(1.15rem,3vw,1.85rem)/1.35 ui-monospace,Consolas,monospace; }
+    .clue-pairs del { color:var(--muted); }
+    .clue-pairs b { color:var(--p); }
+    .clue-example p { margin-bottom:0; }
+    .planned-grid h3 { font-size:1.25rem; }
+    @media(max-width:43rem) {
+      .home-intro, .home-case, .planned-grid { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#home">Skip to content</a>
+<header class="global-header">
+  <div class="global-bar">
+    <nav class="global-links" aria-label="Main navigation">
+      <a href="https://moses-b-alexander.github.io/">About</a>
+      <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Doctoral thesis</a>
+      <a href="index.html" aria-current="page">Cincog</a>
+      <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
+    </nav>
+    <div class="appearance-controls" role="group" aria-label="Appearance">
+      <label id="theme-control" hidden>Theme
+        <select id="theme">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
+      <label id="font-control" hidden>Font
+        <select id="font">
+          <option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+  <main id="home" class="home-page">
+    <header class="home-intro">
+      <div>
+        <h1>Cincog</h1>
+        <p class="expansion">Communication in Coordinated Games</p>
+      </div>
+      <section id="executive-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Executive summary</h2>
+        <p>How does a message change someone’s next decision? Cincog uses games where each participant sees only part of the situation. The experiment records what each player saw, what they chose, and how well the group did under the game’s rules.</p>
+        <p>In Missing Letters, models guessed a word from a partial clue. Across 376 paired trials on selected six-letter words, they recovered the target 76 times with the deletion rule hidden and 103 times when told which pair of positions was removed.</p>
+      </section>
+    </header>
+
+    <section id="missing-letters" class="home-case" aria-labelledby="missing-heading">
+      <div>
+        <h2 id="missing-heading">Missing Letters</h2>
+        <p>A sender supplies a word. The receiver gets a clue made from its remaining letters. How much does it help to know which letters were removed?</p>
+        <p>In a game with 32 six-letter words and three deletion rules, revealing the rule raises an ideal guesser’s expected score from <strong>51 to 84 correct guesses</strong> over 96 equally likely word-and-rule combinations. The study also records how 47 language-model checkpoints responded to selected ambiguous clues.</p>
+        <div class="action-links">
+          <a class="primary-link" href="word-graphs.html">Explore Missing Letters</a>
+          <a href="word-graphs.html#observed">See the models’ decisions</a>
+        </div>
+      </div>
+      <figure class="clue-example">
+        <figcaption>When the last two letters are removed</figcaption>
+        <div class="clue-pairs" aria-hidden="true">
+          <span>SURE<del>TY</del></span><span>→</span><b>SURE</b>
+          <span>SURE<del>ST</del></span><span>→</span><b>SURE</b>
+        </div>
+        <p>Both <strong>surety</strong> and <strong>surest</strong> leave the clue <strong>SURE</strong>. Even when the rule is known, either word fits.</p>
+      </figure>
+    </section>
+
+    <section id="planned-cases" aria-labelledby="planned-heading">
+      <h2 id="planned-heading">Planned cases</h2>
+      <div class="planned-grid">
+        <div>
+          <h3>Software engineering</h3>
+          <p>Two engineers work on overlapping changes to the same product. What does one need to tell the other before a handoff? This case will follow the private messages, public reviews, and code changes to see where a handoff saves rework.</p>
+        </div>
+        <div>
+          <h3>Football hierarchy</h3>
+          <p>Head coaches advise their coordinators. The offensive coordinator calls a play, and the quarterback sees how the defense lines up. This case will trace which information reaches each role, how the quarterback acts on the call, and how many yards the play gains.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

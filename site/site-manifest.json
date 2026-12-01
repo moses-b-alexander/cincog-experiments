@@ -8,13 +8,13 @@
     },
     {
       "path": "app.js",
-      "sha256": "0f6c61b99242d6450cbac1fdc9c2c6ec5fe4c239c7acf9eacced4a98998628a5",
-      "bytes": 6609
+      "sha256": "64e95c94be77fe836a29d84e1adf84fcb867f6cbf701cba1f544d337c98e0b36",
+      "bytes": 6619
     },
     {
       "path": "appearance.css",
-      "sha256": "69e51c304b7c995911d8ea48673031648bd1f7224e36e4e2237001cf8194e06e",
-      "bytes": 739
+      "sha256": "5c12715c3b9485c8b21abfaa722042c546c3f0a685559501b6946b587b44e043",
+      "bytes": 2127
     },
     {
       "path": "archive/kev-known-halves/first.receipt.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "de50890465cdcbc4d1b5b1c7ba2d769c52bfc7ac1b01afcabd0f89d6cacf16cd",
-      "bytes": 10262
+      "sha256": "58806a48c41c12d48d2067a3e2101820e0e9ccffece3bded06bc93054e9978e0",
+      "bytes": 10428
     },
     {
       "path": "bank-design.zip",
@@ -172,29 +172,39 @@
       "bytes": 1736
     },
     {
+      "path": "graph-data.js",
+      "sha256": "2c979bc9df6e1754545e885780a5803a7025b631fc96e5dba4044aa6ff942b91",
+      "bytes": 75652
+    },
+    {
       "path": "graphs.css",
       "sha256": "495d3b49b98da2d4f258547d675cf14ad750a6e4cac96d2b8c50bd805a77d605",
       "bytes": 4165
     },
     {
       "path": "graphs.js",
-      "sha256": "070dc1fa06cb28955a05e4bc2c972e67f787741f52045672fbec268a4bb858a8",
-      "bytes": 8170
+      "sha256": "cbbc7579502e24768ef0ad5a3ffae4368cbad15e57c36d323f5837d8ffe8da8c",
+      "bytes": 8196
     },
     {
       "path": "index.html",
-      "sha256": "9c67eed32077427e11ff58e2aea7e135646e34ee97ecd7437aaae80070b28643",
-      "bytes": 799
+      "sha256": "6bf997034da4a9997b62f1362613df2516f7777fdd64262dd4b6a341f80e5fe5",
+      "bytes": 6606
     },
     {
       "path": "methods.html",
-      "sha256": "ecf7b6b9a4cddce7f00373e8b8072cd42d52561be137b65e1fd3ad4e1a31b90b",
-      "bytes": 25841
+      "sha256": "a90d8c2a65eba66020c3357423e3b90ba24a94609650312099406171c6010d70",
+      "bytes": 26032
     },
     {
       "path": "MODELS.md",
-      "sha256": "af258c8d5f743bafeff34e2875f6f29a7ea384d016f12b50837f1d78c711e9e0",
-      "bytes": 7769
+      "sha256": "bf84145c06c9d2b8e4ae1a0fea7e718d3717378ce7c33d52b0843fbc497f89e1",
+      "bytes": 7782
+    },
+    {
+      "path": "observed-table.js",
+      "sha256": "5cf00ad8bf1e05a76d59158402e48abf4d1ee29ee334d7457f2e3b0ff8046059",
+      "bytes": 14540
     },
     {
       "path": "observed.css",
@@ -203,13 +213,13 @@
     },
     {
       "path": "observed.js",
-      "sha256": "a021df999f0aea83b4018be5382ee6609d6c2365d8afe6eaf0efa48b7415e371",
-      "bytes": 15775
+      "sha256": "28cf74769827a1b34de7bb1f9aaa50d0f658d7503b2bf8edc4e9f8e3c71a9947",
+      "bytes": 2902
     },
     {
       "path": "pilot/index.html",
-      "sha256": "f25bb1e49c535a1587ca8290fbc3cefa7e76f5bbce8acca1e9cf1c75d22cd72b",
-      "bytes": 5771
+      "sha256": "f4bb31ed8a51c7b619ad46c5b45b6a2e55e86049807b4aa0b70895149ed5440d",
+      "bytes": 6048
     },
     {
       "path": "pilot/records.zip",
@@ -343,8 +353,8 @@
     },
     {
       "path": "styles.css",
-      "sha256": "aabeb8a6662b199fdc65275e2d14369e838e69c58c8906ba779105adb3976155",
-      "bytes": 16370
+      "sha256": "f56d3aec9a5a57ff5cbdcf9e325e537132a0c0f7d5a09ed50be50f7feeea0503",
+      "bytes": 16899
     },
     {
       "path": "suite/checksums.json",
@@ -413,8 +423,8 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "be939aec2020d78612827eb0ba8ef3bc0a6e8cb2927a102fb291a8ea43c62085",
-      "bytes": 9376
+      "sha256": "a09a1f6ef6037dae3a4eb5fcb0206dfdd2f2e5f15132851dce497fdc08f94bfe",
+      "bytes": 9707
     }
   ]
 }

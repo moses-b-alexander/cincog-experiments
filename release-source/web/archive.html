@@ -5,29 +5,44 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Earlier Missing Letters studies, recorded receiver choices and offline replay evidence.">
   <title>Archive · Cincog</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="appearance.css?v=3">
 <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
   <script src="theme.js?v=2"></script>
   <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to the archive</a>
-  <header class="masthead">
-    <div class="site-identity"><a class="portfolio-return" href="https://moses-b-alexander.github.io/"><span aria-hidden="true">←</span> Portfolio</a>
-      <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a></div>
-    <div class="masthead-tools">
-      <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html" aria-current="page">Archive</a></nav>
-      <div class="appearance-controls"><label class="theme-control" id="theme-control" hidden>Theme
-        <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+  <header class="global-header">
+  <div class="global-bar">
+    <nav class="global-links" aria-label="Main navigation">
+      <a href="https://moses-b-alexander.github.io/">About</a>
+      <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Doctoral thesis</a>
+      <a href="index.html" aria-current="location">Cincog</a>
+      <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
+    </nav>
+    <div class="appearance-controls" role="group" aria-label="Appearance">
+      <label id="theme-control" hidden>Theme
+        <select id="theme">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
       </label>
-      <label class="theme-control" id="font-control" hidden>Font <select id="font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div>
+      <label id="font-control" hidden>Font
+        <select id="font">
+          <option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option>
+        </select>
+      </label>
     </div>
-  </header>
+  </div>
+</header>
+  <div class="case-bar">
+    <span class="case-name">Missing Letters</span>
+    <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html" aria-current="page">Archive</a></nav>
+  </div>
   <main id="top">
     <section class="intro">
-      <p class="eyebrow">C4 · Missing Letters</p><h1>Archive</h1>
+      <p class="eyebrow">Missing Letters</p><h1>Archive</h1>
       <p class="lede">Earlier studies used different menus and instructions. Each entry preserves what the receiver saw and the evidence behind its results.</p>
       <h2 id="kev-known-halves">Kev 0.8B · one BASEBALL trial</h2>
       <p>On November 28 the host showed Kev the active rule and the same 64-word menu three times. Kev chose BASEBALL from the whole word and from BALL. Given BASE, it chose BASELINE.</p>
@@ -44,7 +59,7 @@
       <details><summary>Paused FIREWOOD collection · November 27</summary><p>The host showed WOOD and disclosed that the last four letters were retained. Of the 47 checkpoint records at the pause, 37 held a complete decision, nine recorded a failure, and one recorded an issued request with an unknown outcome. Only the 37 completed replies support scoring.</p></details>
     </section>
     <section id="decision" class="experiment" aria-labelledby="decision-title">
-      <div class="section-title"><div><p class="eyebrow">Recorded example · Kev 0.8B</p><h2 id="decision-title">One word, two viewpoints</h2></div><p class="anchor-label">Trial <code>c4/1</code><br>Receiver decision · fixed</p></div>
+      <div class="section-title"><div><p class="eyebrow">Recorded example · Kev 0.8B</p><h2 id="decision-title">One word, two viewpoints</h2></div><p class="anchor-label">Missing Letters · Trial 1<br>Receiver decision · fixed</p></div>
       <div class="experiment-grid">
         <article class="view-panel">
           <div class="segmented" role="group" aria-label="Inspect agent at the fixed decision">
@@ -102,7 +117,7 @@
       <div class="action-links"><a class="primary-link" href="downloads/cincog-c4-reproduce.zip" download>Download the kit</a><a href="evidence/c4-kev.json">Raw trace</a><a href="downloads/SHA256SUMS.txt">Checksums</a><a href="methods.html">Methods</a></div>
     </section>
   </main>
-  <footer><span>Cincog · C4 coordination experiments</span><a href="evidence/provenance.json">Release provenance</a></footer>
+  <footer><span>Cincog · Missing Letters</span><a href="evidence/provenance.json">Release provenance</a></footer>
   <noscript><p class="noscript">Enable JavaScript to inspect agent views and probabilities. The <a href="evidence/c4-kev.json">original trace</a> and <a href="downloads/cincog-c4-reproduce.zip">reproduction kit</a> remain available without it.</p></noscript>
 </body>
 </html>

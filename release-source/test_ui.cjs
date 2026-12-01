@@ -19,7 +19,10 @@ const html = fs.readFileSync(path.join(root, 'archive.html'), 'utf8');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const redirect = home.match(/<script>([\s\S]*?)<\/script>/)[1];
 for (const [hash, query, expected] of [
-  ['', '', 'word-graphs.html'],
+  ['', '', undefined],
+  ['#executive-summary', '', undefined],
+  ['#planned-cases', '', undefined],
+  ['', '?utm_source=portfolio', undefined],
   ['', '?bank=parity_default&word=earnings', 'word-graphs.html?bank=parity_default&word=earnings'],
   ['#observed', '', 'word-graphs.html#observed'],
   ['#decision', '', 'archive.html#decision']
@@ -29,17 +32,25 @@ for (const [hash, query, expected] of [
   assert.equal(destination, expected);
 }
 const portfolioRoot = 'https://moses-b-alexander.github.io/';
-assert(home.includes('href="' + portfolioRoot + '"'), 'redirect fallback lacks a portfolio link');
-const pages = ['archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.html'];
+const pages = ['index.html', 'archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.html'];
+assert.doesNotMatch(home, /<script[^>]+src="[^"]*(banks|graphs|observed|observations)\.js/);
 for (const page of pages) {
   const body = fs.readFileSync(path.join(root, page), 'utf8');
-  const masthead = body.match(/<header class="masthead">([\s\S]*?)<\/header>/)[1];
-  assert(masthead.includes('class="portfolio-return" href="' + portfolioRoot + '"'), page + ' lacks portfolio navigation');
+  const masthead = body.match(/<header class="global-header">([\s\S]*?)<\/header>/)[1];
+  const globalNav = masthead.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)[1];
+  const globalLinks = [...globalNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
+    ['About', portfolioRoot], ['Doctoral thesis', portfolioRoot + 'projects/doctoral-thesis/'],
+    ['Cincog', page.startsWith('pilot/') ? '../index.html' : 'index.html'],
+    ['Miscellaneous', portfolioRoot + 'miscellaneous/']
+  ], page + ' has inconsistent site navigation');
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
   }
-  const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
-  assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Observed decisions', 'Methods', 'Archive']);
+  if (page !== 'index.html') {
+    const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Observed decisions', 'Methods', 'Archive']);
+  }
   for (const [,ref] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^[a-z]+:/i.test(ref)) continue;
     const [base, anchor] = ref.split('#');

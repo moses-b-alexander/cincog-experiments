@@ -1,6 +1,8 @@
-# Cincog · Missing Letters
+# Cincog
 
-[Word graphs](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html) lets you explore which words share the same clue and which letters each rule retains. The [Methods page](https://moses-b-alexander.github.io/cincog-experiments/methods.html) describes the three registered studies, their metrics, and the approved checkpoints on the local machine.
+The [Cincog home page](https://moses-b-alexander.github.io/cincog-experiments/) introduces the project, the published Missing Letters experiment, and the planned software engineering and football hierarchy cases.
+
+[Missing Letters](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html) lets you explore which words share the same clue and which letters each rule retains. The [Methods page](https://moses-b-alexander.github.io/cincog-experiments/methods.html) describes the three registered studies, their metrics, and the approved checkpoints on the local machine.
 
 The [Archive](https://moses-b-alexander.github.io/cincog-experiments/archive.html) includes the original November 28 Kev BASEBALL trial, its three disclosed-rule decisions and all 14 evidence files, the five-model pilot, the recorded Kev walkthrough with its offline replay kit, and the status of the paused disclosed-half collection. The [roster](MODELS.md) gives measured GPU and host RAM allocations for all qualified models.
 
@@ -13,7 +15,7 @@ and visit `http://localhost:8769/`. All page assets are local to the site.
 
 ## Rebuild and publish
 
-Extract the linked C4 reproduction kit into `kit/`. It supplies both inputs
+Extract the linked Missing Letters reproduction kit into `kit/`. It supplies both inputs
 to the build. From the repository root, run:
 
 ```console

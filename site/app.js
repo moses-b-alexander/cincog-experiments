@@ -49,7 +49,7 @@
     el.replaceChildren();
     if (!state.revealed) return;
     appendText(el, 'p', 'Host’s recorded state', 'eyebrow');
-    appendText(el, 'p', 'Decision C4/C/alternating · trial c4/1', 'small');
+    appendText(el, 'p', 'Missing Letters · Trial 1 · alternating letters', 'small');
     appendText(el, 'p', 'A chose baseline. The host delivered letters 1, 3, 5 and 7: bsln.');
     appendText(el, 'p', 'C chose baseball. Exact recovery: false.', 'reveal-result');
     appendText(el, 'p', 'In the matched first-four arm, C saw base and chose baseline. Exact recovery: true.');
