@@ -126,3 +126,6 @@ main { max-width:74rem; }
 @media(max-width:750px){.prediction-grid{grid-template-columns:1fr;gap:0}}
 .graph-page .graph-examples { display:flex; flex-wrap:wrap; gap:.4rem 1rem; font-size:.9rem; color:var(--muted); }
 @media(max-width:720px){.lead-grid{grid-template-columns:1fr}.lead-grid h1{max-width:18ch}.masthead-tools{gap:.6rem 1rem}.metric-defs{grid-template-columns:1fr}.metric-defs dd{border-top:0;padding-top:0}.metric-defs dt{padding-bottom:.15rem}}
+.site-identity { display: grid; justify-items: start; gap: .25rem; }
+.portfolio-return { font-size: .875rem; padding-block: .15rem; }
+@media print { .portfolio-return { display: none; } }

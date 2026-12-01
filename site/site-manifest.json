@@ -12,6 +12,11 @@
       "bytes": 6609
     },
     {
+      "path": "appearance.css",
+      "sha256": "69e51c304b7c995911d8ea48673031648bd1f7224e36e4e2237001cf8194e06e",
+      "bytes": 739
+    },
+    {
       "path": "archive/kev-known-halves/first.receipt.json",
       "sha256": "9796e0431e217c2641b5c82a73ad68bdf010329740672d33bf5ab70ea307dd04",
       "bytes": 2543
@@ -88,8 +93,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "ef296126d3edef1793b119adfba02fd20a8e5d0051f74f5fce60f7e7f49e7b32",
-      "bytes": 9789
+      "sha256": "9c5c4876d5548a02c67d8f3dc3a7a2a8270354de6cf1bfbe903fc530293c773f",
+      "bytes": 10254
     },
     {
       "path": "bank-design.zip",
@@ -178,13 +183,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "7a286204a60d44c729e85cca049c0de663bc2dffdf2ed95378049cee22f95db5",
-      "bytes": 725
+      "sha256": "9c67eed32077427e11ff58e2aea7e135646e34ee97ecd7437aaae80070b28643",
+      "bytes": 799
     },
     {
       "path": "methods.html",
-      "sha256": "33467c9d11c973995a047d5734bcc1fd1e189a3c57edf5a8a2d7edb54e356ddd",
-      "bytes": 25368
+      "sha256": "e499d14715a7564dd15974259eb1bc4089fc597b643dbca314679d2527908e6d",
+      "bytes": 25833
     },
     {
       "path": "MODELS.md",
@@ -203,8 +208,8 @@
     },
     {
       "path": "pilot/index.html",
-      "sha256": "9f5c86620dcc7d39f574c9b00885c766a79516236b1cc47b31ff1c874ed65969",
-      "bytes": 5295
+      "sha256": "27fc197df13c6f78bc245bb4f3dcab46055196c78e656821a5580614b20dc727",
+      "bytes": 5763
     },
     {
       "path": "pilot/records.zip",
@@ -338,8 +343,8 @@
     },
     {
       "path": "styles.css",
-      "sha256": "8cce5875a4c06aeeb03a426763af3c71e65be81073a34a50c182a9717c0ff388",
-      "bytes": 16182
+      "sha256": "aabeb8a6662b199fdc65275e2d14369e838e69c58c8906ba779105adb3976155",
+      "bytes": 16370
     },
     {
       "path": "suite/checksums.json",
@@ -378,8 +383,8 @@
     },
     {
       "path": "theme.js",
-      "sha256": "56dad35bafe695b8249924a5047b05b5458f9e23d3228da0f9ba9ead48dfe573",
-      "bytes": 1211
+      "sha256": "1ec386920cc8e223e944709d49c246b28a51af244075ab271cfd25711dd8b1ce",
+      "bytes": 2064
     },
     {
       "path": "timing/collection-clock.json",
@@ -408,8 +413,8 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "4944b671095baeb6759e7642d01ad22824395061d2fd75f5abbb942908f6454c",
-      "bytes": 8903
+      "sha256": "97ef8aff73a33f12b0c4f90ed210969e9e2cded8ec221be2acca8e640e4223ab",
+      "bytes": 9368
     }
   ]
 }

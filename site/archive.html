@@ -6,7 +6,8 @@
   <meta name="description" content="Earlier Missing Letters studies, recorded receiver choices and offline replay evidence.">
   <title>Archive · Cincog</title>
   <link rel="stylesheet" href="styles.css">
-  <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="appearance.css">
+<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
   <script src="theme.js"></script>
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
@@ -14,12 +15,14 @@
 <body>
   <a class="skip" href="#top">Skip to the archive</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a>
+    <div class="site-identity"><a class="portfolio-return" href="https://moses-b-alexander.github.io/"><span aria-hidden="true">←</span> Portfolio</a>
+      <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a></div>
     <div class="masthead-tools">
       <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html" aria-current="page">Archive</a></nav>
-      <label class="theme-control" id="theme-control" hidden>Theme
+      <div class="appearance-controls"><label class="theme-control" id="theme-control" hidden>Theme
         <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
+      <label class="theme-control" id="font-control" hidden>Font <select id="font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div>
     </div>
   </header>
   <main id="top">

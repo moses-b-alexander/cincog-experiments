@@ -28,9 +28,16 @@ for (const [hash, query, expected] of [
   vm.runInNewContext(redirect, {location:{hash, search:query, replace:url => { destination=url; }}});
   assert.equal(destination, expected);
 }
+const portfolioRoot = 'https://moses-b-alexander.github.io/';
+assert(home.includes('href="' + portfolioRoot + '"'), 'redirect fallback lacks a portfolio link');
 const pages = ['archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.html'];
 for (const page of pages) {
   const body = fs.readFileSync(path.join(root, page), 'utf8');
+  const masthead = body.match(/<header class="masthead">([\s\S]*?)<\/header>/)[1];
+  assert(masthead.includes('class="portfolio-return" href="' + portfolioRoot + '"'), page + ' lacks portfolio navigation');
+  for (const id of ['theme', 'font']) {
+    assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
+  }
   const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
   assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Observed decisions', 'Methods', 'Archive']);
   for (const [,ref] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -177,13 +184,18 @@ assert.equal(window.CINCOG_DATA.c4.anchor, 'C4/C/alternating');
 const systemMedia = 'screen and (prefers-color-scheme: dark)';
 const palette = el('dark-palette');
 const theme = el('theme');
+const font = el('font');
 const storage = new Map([['cincog-experiments.theme', 'dark']]);
 const themeScript = fs.readFileSync(path.join(root, 'theme.js'), 'utf8');
 const themeDocument = new Element();
 themeDocument.getElementById = document.getElementById;
+themeDocument.documentElement = {dataset: {}};
+const appearanceWindow = new Element();
 function loadTheme(localStorage) {
   palette.media = systemMedia;
-  vm.runInNewContext(themeScript, { document: themeDocument, localStorage });
+  theme.value = font.value = 'system';
+  themeDocument.documentElement.dataset = {};
+  vm.runInNewContext(themeScript, { document: themeDocument, window: appearanceWindow, localStorage });
   themeDocument.handlers.DOMContentLoaded();
 }
 loadTheme({
@@ -202,10 +214,26 @@ theme.handlers.change();
 assert.equal(palette.media, systemMedia);
 assert.equal(storage.size, 0);
 
+font.value = 'serif';
+font.handlers.change();
+assert.equal(themeDocument.documentElement.dataset.font, 'serif');
+assert.equal(storage.get('cincog-experiments.font'), 'serif');
+storage.set('cincog-experiments.font', 'mono');
+appearanceWindow.handlers.storage({key: 'cincog-experiments.font'});
+assert.equal(font.value, 'mono');
+assert.equal(themeDocument.documentElement.dataset.font, 'mono');
+storage.clear();
+appearanceWindow.handlers.pageshow({persisted: true});
+assert.equal(font.value, 'system');
+assert.equal(themeDocument.documentElement.dataset.font, 'system');
+
 // Browsers may disallow local storage for the offline copy.
 loadTheme(undefined);
 assert.equal(theme.value, 'system');
 theme.value = 'dark';
 theme.handlers.change();
 assert.equal(palette.media, 'screen');
-console.log('PASS: agent views, reveal, evidence, filtering, chart scale, local links and theme preferences.');
+font.value = 'serif';
+font.handlers.change();
+assert.equal(themeDocument.documentElement.dataset.font, 'serif');
+console.log('PASS: agent views, reveal, evidence, filtering, chart scale, portfolio links, and shared appearance preferences.');

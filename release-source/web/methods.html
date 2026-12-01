@@ -6,18 +6,21 @@
   <meta name="description" content="The Windows hardware, Ollama interfaces, context settings and probability measurements used in Cincog's C4 word game.">
   <title>C4 hardware and scoring methods · Cincog</title>
   <link rel="stylesheet" href="styles.css">
-  <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="appearance.css">
+<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
   <script src="theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#methods">Skip to the methods</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a>
+    <div class="site-identity"><a class="portfolio-return" href="https://moses-b-alexander.github.io/"><span aria-hidden="true">←</span> Portfolio</a>
+      <a class="brand" href="index.html" aria-label="CINCOG, Communication in Coordinated Games">CINCOG<span><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</span></a></div>
     <div class="masthead-tools">
       <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
-      <label class="theme-control" id="theme-control" hidden>Theme
+      <div class="appearance-controls"><label class="theme-control" id="theme-control" hidden>Theme
         <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
+      <label class="theme-control" id="font-control" hidden>Font <select id="font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div>
     </div>
   </header>
   <main id="methods" class="methods-page">
