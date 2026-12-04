@@ -62,7 +62,7 @@ for (const page of pages) {
   ], page + ' has inconsistent site navigation');
   assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
   assert(globalLinks[3][0].includes('aria-current="location"'));
-  assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>What I've Done<\/button>/);
+  assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
   }
