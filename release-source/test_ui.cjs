@@ -42,11 +42,11 @@ for (const page of pages) {
   assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
     ['About', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
     ['Football Play Generation', portfolioRoot + 'projects/football-play-generation/'],
-    ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../word-graphs.html' : 'word-graphs.html'],
+    ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../missing-letters/index.html' : 'missing-letters/index.html'],
     ['Miscellaneous', portfolioRoot + 'miscellaneous/']
   ], page + ' has inconsistent site navigation');
   assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
-  assert(globalLinks[3][0].includes('aria-current="' + (page === 'word-graphs.html' ? 'page' : 'location') + '"'));
+  assert(globalLinks[3][0].includes('aria-current="location"'));
   assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
