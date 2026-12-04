@@ -93,8 +93,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "b66c11c8b959be70af4c6105cc3a384d21b2f57dba2988606b0131821d82581f",
-      "bytes": 15326
+      "sha256": "25782bab3de5d154a335e4b0431a74b1a731958e864644b29837d7760fc9014d",
+      "bytes": 15335
     },
     {
       "path": "bank-design.zip",
@@ -188,13 +188,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "acae8ffdab3db6b82a64563e7ff63befee34a34306ce94144751d54918948103",
-      "bytes": 7442
+      "sha256": "f4c2d0b114782bf8f97ae0e5717afa1a715f3f7a2a41ddf025deb5052b1bc61c",
+      "bytes": 7451
     },
     {
       "path": "methods.html",
-      "sha256": "0f76e3a92797db54595be1263f269c05d8f7ae32e73e7887f214bd8910022101",
-      "bytes": 26562
+      "sha256": "03bf2de4f9201cc80afba34492f070a6a32a2b46dfdd38cc9b8461840315b1c7",
+      "bytes": 26571
     },
     {
       "path": "MODELS.md",
@@ -218,8 +218,8 @@
     },
     {
       "path": "pilot/index.html",
-      "sha256": "41766c0a8414711ead3df3feae29fb5b9afdfc54aa9b26b82841f6c83a5468c6",
-      "bytes": 6585
+      "sha256": "277b703056d6eeebc63db703b7a3fb9ed619c96db178e1cb722e48771abb6eb7",
+      "bytes": 6594
     },
     {
       "path": "pilot/records.zip",

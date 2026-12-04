@@ -55,14 +55,14 @@ for (const page of pages) {
   const globalNav = masthead.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)[1];
   const globalLinks = [...globalNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
-    ['About', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
+    ['About Me', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
     ['Football Play Generation', portfolioRoot + 'projects/football-play-generation/'],
     ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../missing-letters/index.html' : 'missing-letters/index.html'],
     ['Miscellaneous', portfolioRoot + 'miscellaneous/']
   ], page + ' has inconsistent site navigation');
   assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
   assert(globalLinks[3][0].includes('aria-current="location"'));
-  assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
+  assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>What I've Done<\/button>/);
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
   }
