@@ -428,13 +428,13 @@
     },
     {
       "path": "missing-letters/atlas.css",
-      "sha256": "ff84698039e2419f28308e68558187765c0e1220f6e48afe13b295a1d7a4fcd7",
-      "bytes": 11902
+      "sha256": "3828ff78a0ae43a7d77508da6797f5723088ff00e3f28dde2d8bc94f17363a0f",
+      "bytes": 12315
     },
     {
       "path": "missing-letters/atlas.js",
-      "sha256": "87948f1da88d11be35559ac3f8c22dcf034e0101603cc216982e9a78d2acf1c3",
-      "bytes": 13218
+      "sha256": "cb5b28b3c078a2139f471d7a57f0dc338c8d17b23e7f48a274a5326e69354b73",
+      "bytes": 14264
     },
     {
       "path": "missing-letters/audit-receipts.js",
@@ -448,13 +448,13 @@
     },
     {
       "path": "missing-letters/bench.js",
-      "sha256": "7cb8091cd1f998a60870ad715e7020d5eacba8528a9652b89acd0116f1fe6937",
-      "bytes": 13858
+      "sha256": "38caac5cd439e7d34693b8b09b517e6edf0b08c7259e866d05cce25332745f8c",
+      "bytes": 13594
     },
     {
       "path": "missing-letters/cases.html",
-      "sha256": "e18289c93ee68108484a25724125e69e04ebcef84718f58466e0b1ac9138279f",
-      "bytes": 11668
+      "sha256": "06817e9831e034929bf00048df2b092a723732b2f6c7a49751dc757285e01338",
+      "bytes": 11941
     },
     {
       "path": "missing-letters/evidence/checksums.txt",
@@ -478,7 +478,7 @@
     },
     {
       "path": "missing-letters/index.html",
-      "sha256": "3833cbca9e2977894d6141827585df37d1d6df230e5accd7c200f9a16abec0b0",
+      "sha256": "3e8decdbc20bc20fce25f401ac886a73ec9da7f9e2266adb9abb1c0603bd1109",
       "bytes": 6459
     },
     {
@@ -488,7 +488,7 @@
     },
     {
       "path": "missing-letters/methods.html",
-      "sha256": "644623091991b8e9b5864efd659afd135f44a7a4750834b616df2bd1a090334d",
+      "sha256": "0934d83ef26c71729a5fef196ddaf8d74277490521ae5bc4ccc890507d9e0aa6",
       "bytes": 7548
     },
     {
@@ -518,8 +518,8 @@
     },
     {
       "path": "missing-letters/shell.js",
-      "sha256": "40d99ca4f69c705c9d237797cbf3bc1b7e3c3c79550762136a69595562a0b66f",
-      "bytes": 3487
+      "sha256": "c4389ec8485fc8b36422020630c78a3c06f3e411482af55a0ade4a6b344e119b",
+      "bytes": 4223
     },
     {
       "path": "missing-letters/word-graphs.css",
@@ -528,7 +528,7 @@
     },
     {
       "path": "missing-letters/word-graphs.html",
-      "sha256": "725ab0ce629e038f99d4412558d25f2add822dd4be0b6f2a8e8d606682645e84",
+      "sha256": "49f3389de39b2e35e0f742b78574449b9544c208bca76b2297d7010623914c8f",
       "bytes": 6597
     }
   ]

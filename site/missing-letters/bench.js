@@ -9,16 +9,19 @@ const deletionNames={delete_first:'Delete first two',delete_middle:'Delete middl
 const armLists=[['whole','first','last'],['hidden','shown'],['whole','first','last'],['whole','odd','even']];
 const option=(v,s)=>new Option(s,v), upper=x=>x.toUpperCase(), fmt=x=>(100*x).toFixed(2)+'%';
 let bank,groups,means,selection,columns,active,checkpoint,sw;
-function menus(){const study=Number($b('study').value),rows=D.rows.filter(r=>r[2]===study),prev=$b('model').value;
+function menus(target,model=$b('model').value){const study=Number($b('study').value),rows=D.rows.filter(r=>r[2]===study);
  const sel=$b('target');sel.replaceChildren(...Array.from(new Set(rows.map(r=>r[4]))).map(x=>option(x,upper(x))));
+ if(target&&Array.from(sel.options).some(opt=>opt.value===target))sel.value=target;
  const models=$b('model');models.replaceChildren(...(study===0?[option('-1','Kev 0.8B · Q8')]:[option('all','All 47 checkpoints · mean'),...D.models.map((x,i)=>option(i,x))]));
- if(study!==0&&prev&&prev!=='-1')models.value=prev; $b('all').checked=false; draw(true);
+ if(model&&Array.from(models.options).some(opt=>opt.value===model))models.value=model;
+ $b('all').checked=false; draw(true);
 }
 function draw(reset){sw=Number($b('study').value);const target=$b('target').value,m=$b('model').value;checkpoint=m==='all'?'all':Number(m);
  active=D.rows.filter(r=>r[2]===sw&&r[4]===target&&(checkpoint==='all'||r[3]===checkpoint));
  if(!active.length)return; columns=armLists[sw];bank=D.bank[active[0][7]];
  groups=columns.map(a=>active.filter(r=>r[5]===a));means=groups.map(g=>bank.map((w,i)=>g.reduce((s,r)=>s+D.vectors[r[1]][i],0)/g.length));
- if(reset||!selection||!bank.includes(selection.w))selection={w:target,c:1};
+ // The first column is the whole-word control, or the hidden rule in the deletion study.
+ if(reset||!selection||!bank.includes(selection.w))selection={w:target,c:0};
  $b('word').textContent=upper(target);$b('read').innerHTML=groups.map((g,i)=>{const hits=g.filter(r=>{const v=D.vectors[r[1]];return bank[v.indexOf(Math.max(...v))]===target}).length;return '<div><p class="b-tag">'+labels[columns[i]]+(sw===1&&columns[i]==='shown'?' · '+deletionNames[g[0][9]]:'')+'</p><strong>'+upper(g[0][6])+'</strong><small>'+hits+'/'+g.length+' exact</small></div>'}).join('');
  $b('sub').textContent=checkpoint==='all'?'Each cell averages one probability per checkpoint (47 replies per column).':'One recorded response per column. Each column sums to 100% before rounding.';
  $b('candidate').replaceChildren(...bank.map(w=>option(w,upper(w))));
@@ -97,29 +100,17 @@ function updateComparison(w,c){
  }
  $b('changenote').textContent='¹ Change in percentage points from '+labels[columns[0]].toLowerCase()+'. Every bar uses the same scale.';
 }
-$b('candidate').onchange=()=>{selection.w=$b('candidate').value;draw(false);rememberView()};
-$b('scale').onchange=()=>{updateComparison(selection.w,selection.c);rememberView()};
+$b('candidate').onchange=()=>{selection.w=$b('candidate').value;draw(false)};
+$b('scale').onchange=()=>updateComparison(selection.w,selection.c);
 $b('tracks').addEventListener('click',event=>{
  const button=event.target.closest('button[data-arm]');if(!button)return;
- inspect(selection.w,Number(button.dataset.arm));rememberView();
+ inspect(selection.w,Number(button.dataset.arm));
 });
-function rememberView(){
- const page=new URL(location.href), query=page.searchParams, group=groups[selection.c];
- for(const key of ['row','study','target','view','word','full','order','scale'])query.delete(key);
- page.hash='bench';
- if(group.length===1)query.set('row',String(group[0][0]));
- else {query.set('study',String(sw));query.set('target',group[0][4]);query.set('view',columns[selection.c]);}
- query.set('word',selection.w);
- if($b('all').checked)query.set('full','1');
- if($b('scale').value==='fit')query.set('scale','fit');
- if(page.href!==location.href){try{history.replaceState(history.state,'',page)}catch{}}
-}
 for(const ev of ['click','focusin'])$b('matrix').addEventListener(ev,e=>{
  const b=e.target.closest('button[data-i]');if(!b)return;
  const w=bank[+b.dataset.i],c=+b.dataset.c;
 
  if(selection.w!==w||selection.c!==c)inspect(w,c);
- rememberView();
 });
 
 $b('export').onclick=()=>{
@@ -127,9 +118,9 @@ $b('export').onclick=()=>{
  const data={run:sw===0?'icvxnwvl':D.run,study:sw,view:columns[c],target:sourceRows[0][4],selected_candidate:w,ordered_menu:bank,rows:sourceRows.map(r=>({row:r[0],source_row:r[1],checkpoint:sw===0?'Kev 0.8B Q8':D.models[r[3]],canonical_sha256:sw===0?undefined:D.digests[r[3]],clue:r[6],positions_retained:r[8],probabilities:D.vectors[r[1]]}))};
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); link.href=url;link.download=data.run+'-'+data.target+'-'+data.view+'-'+(sourceRows.length===1?sourceRows[0][0]:'47')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
-$b('study').onchange=()=>{menus();rememberView()};
-$b('target').onchange=()=>{selection.w=$b('target').value;draw(false);rememberView()};
-for(const id of ['model','all'])$b(id).onchange=()=>{draw(false);rememberView()};
+$b('study').onchange=()=>menus();
+for(const id of ['target','model'])$b(id).onchange=()=>draw(true);
+$b('all').onchange=()=>draw(false);
 
 function renderRealMatches(){
  const rule=$b('real-rule').value;
@@ -159,24 +150,32 @@ function renderRealMatches(){
 $b('real-rule').addEventListener('change',renderRealMatches);
 renderRealMatches();
 
-const initialQuery=new URLSearchParams(location.search),linkedId=initialQuery.get('row');
-const linkedRow=D.rows.find(r=>String(r[0])===linkedId);
-if(linkedRow)$b('study').value=String(linkedRow[2]);
-else if(['1','2','3'].includes(initialQuery.get('study')))$b('study').value=initialQuery.get('study');
-menus();
-if(linkedRow){
- $b('target').value=linkedRow[4]; $b('model').value=String(linkedRow[3]); draw(true);
- const vector=D.vectors[linkedRow[1]];
- selection={w:bank[vector.indexOf(Math.max(...vector))],c:columns.indexOf(linkedRow[5])};
-}else if(initialQuery.has('target')){
- const target=initialQuery.get('target');
- if([...$b('target').options].some(opt=>opt.value===target))$b('target').value=target;
- draw(true);
- const idx=columns.indexOf(initialQuery.get('view'));if(idx>=0)selection.c=idx;
-}
-if(initialQuery.get('scale')==='fit')$b('scale').value='fit';
-if(bank.includes(initialQuery.get('word')))selection.w=initialQuery.get('word');
-if(initialQuery.get('full')==='1')$b('all').checked=true;
-draw(false);
+root.closest('[data-panel]').addEventListener('panelenter', ({detail:{reason}}) => {
+  if (selection) {
+    draw(true);
+    return;
+  }
+  const query = new URLSearchParams(reason === 'navigation' ? '' : location.search);
+  const rowId = query.get('row');
+  const row = rowId && D.rows.find(record => String(record[0]) === rowId);
+  const study = $b('study');
+  const entryStudy = row ? String(row[2]) : query.get('study');
+  const options = Array.from(study.options);
+  const defaultStudy = options.find(opt => opt.defaultSelected) || options[0];
+  study.value = options.some(opt => opt.value === entryStudy) ? entryStudy : defaultStudy.value;
+  menus(row ? row[4] : query.get('target'), row ? String(row[3]) : 'all');
+
+  // A case study or a saved reply may explicitly link to the clue it discusses.
+  // Reload and history restoration always start from the target's reference cell.
+  if (reason !== 'initial') return;
+  const recordLink = row && !query.has('word');
+  const exampleLink = location.hash === '#b-records';
+  if (!recordLink && !exampleLink) return;
+  const arm = columns.indexOf(recordLink ? row[5] : query.get('view'));
+  if (arm < 0) return;
+  const word = exampleLink ? query.get('word') : null;
+  selection = {w:bank.includes(word) ? word : $b('target').value, c:arm};
+  draw(false);
+});
 
 })();

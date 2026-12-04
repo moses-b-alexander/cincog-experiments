@@ -39,6 +39,7 @@
 .atlas .map-axis>span:last-child{text-align:right}
 .atlas .wordgroup{border-bottom:1px solid var(--line);padding:6px 0}
 .atlas .wordname{font-size:.78rem;font-weight:750;letter-spacing:.045em;line-height:1.5}
+.atlas .wordname[aria-current="true"]{text-decoration:underline;text-underline-offset:.22em}
 .atlas .mark-row .row-lab{font-size:.73rem;color:var(--muted)}
 .atlas .mark-row{height:21px}
 .atlas .mark-row.cur{background:var(--as-grid)}
@@ -50,6 +51,9 @@
 .atlas .map-hint{margin-top:7px;font-size:.74rem;color:var(--muted)}
 .atlas .evidence-log{border:1px solid var(--line);border-top:3px solid var(--as-blue);padding:17px;background:var(--surface);min-width:0;position:sticky;top:8px}
 .atlas .evidence-log .caps{color:var(--as-blue);margin:0 0 9px}
+.atlas .record-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.atlas .record-heading .caps{margin:0}
+.atlas .record-heading button{min-height:2rem;padding:.2rem .55rem;border:1px solid var(--control-border);border-radius:4px;background:var(--paper);font-size:.8rem}
 .atlas .evidence-log .verdict{display:flex;align-items:center;gap:8px;font-size:.91rem;font-weight:700;margin:8px 0 13px}
 .atlas .logpair{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-weight:650;font-size:clamp(1rem,1.55vw,1.48rem);line-height:1.22;color:var(--as-blue);letter-spacing:-.04em}
 .atlas .logpair .arrow{color:var(--muted)}

@@ -36,7 +36,7 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
   });
   const families = [...new Set(familyOf)].sort((a,b) => a.localeCompare(b));
   const checked = new Set(families);
-  let visible = [], study = 2, mode = "map", target = "PROMPTED", arm = "first", checkpoint = 0, sequence = [];
+  let visible = [], study = 2, mode = "map", target = "", arm = "first", checkpoint = null, sequence = [];
 
   function tally(view) {
     const counts = [0,0,0];
@@ -76,7 +76,7 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
     let table = '<table class="totals"><caption>Choices from the selected model families</caption><thead><tr><th scope="col">View</th><th scope="col">Exact</th><th scope="col">Other fit</th><th scope="col">Conflict</th><th scope="col">Total</th></tr></thead>';
     let index = 0;
     for (const word of studyInfo[study].order) {
-      grid += '<div class="wordgroup"><div class="wordname">'+word+'</div>';
+      grid += '<div class="wordgroup" data-target="'+word+'"><div class="wordname">'+word+'</div>';
       table += '<tbody><tr><th colspan="5" class="grouphead" scope="rowgroup">'+word+'</th></tr>';
       for (const key of studyInfo[study].arms) {
         const view = groups[word][key], counts = tally(view);
@@ -96,6 +96,7 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
 
   function renderRecord(focus=false) {
     const map = el("matrix");
+    const previousCell = map.querySelector('[aria-pressed="true"]');
     for (const b of map.querySelectorAll('.col,.cur,[tabindex="0"]')) {
       b.classList.remove("col","cur");
       if (b.matches("button")) { b.tabIndex=-1; b.setAttribute("aria-pressed","false"); }
@@ -104,11 +105,21 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
     el("record-detail").hidden=!active;
     el("layout").classList.toggle("no-record",!active);
     el("map-jump").hidden=!active;
+    el("jump-target").value=target;
+    const rn=sequence.findIndex(([w,a])=>w===target&&a===arm);
+    for (const group of map.querySelectorAll('.wordgroup')) {
+      const name = group.querySelector('.wordname');
+      if (group.dataset.target === target) name.setAttribute("aria-current","true");
+      else name.removeAttribute("aria-current");
+    }
     if (!active) {
       el("pick-model").textContent="";
-      const first=map.querySelector("button");
-      if(first)first.tabIndex=0;
-      el("atlas-status").textContent=visible.length+" checkpoints in "+mode+" view.";
+      const entryCell = (focus && previousCell) || map.querySelector('[data-r="'+Math.max(0,rn)+'"]');
+      if (entryCell) {
+        entryCell.tabIndex=0;
+        if (focus) entryCell.focus();
+      }
+      el("atlas-status").textContent=(target ? target+". " : "")+visible.length+" checkpoints in "+mode+" view. No prediction selected.";
       return;
     }
     const view = archive.studies[study][target][arm], record = view.rows[checkpoint];
@@ -119,7 +130,6 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
     }
     destination.searchParams.set("row",record[0]);destination.hash="bench";
     el("pick-distribution").href=destination.href;
-    el("jump-target").value=target;
     el("pick-clue").textContent=view.clue;
     el("pick-guess").textContent=record[3];
     el("pick-verdict").textContent=outcomes[record[2]];
@@ -134,7 +144,6 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
     el("pick-index").textContent="Checkpoint "+(checkpoint+1)+" of "+archive.checkpoints.length;
     const position=visible.indexOf(checkpoint);
     el("prev-model").disabled=position===0;el("next-model").disabled=position===visible.length-1;
-    const rn=sequence.findIndex(([w,a])=>w===target&&a===arm);
     const selected=map.querySelector('[data-c="'+checkpoint+'"][data-r="'+rn+'"]');
     selected.tabIndex=0; selected.setAttribute("aria-pressed","true");selected.parentElement.classList.add("cur");
     for (const b of map.querySelectorAll('[data-c="'+checkpoint+'"]')) b.classList.add("col");
@@ -162,9 +171,9 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
 
   function initialize(value) {
     study=Number(value);const info=studyInfo[study];
-    target=info.order[0];arm=info.initial;
+    target="";arm=info.initial;checkpoint=null;
     sequence=info.order.flatMap(w=>info.arms.map(a=>[w,a]));
-    el("jump-target").replaceChildren(...info.order.map(w=>new Option(w,w)));
+    el("jump-target").replaceChildren(new Option("Choose a target",""), ...info.order.map(w=>new Option(w,w)));
     refresh();
   }
   for(const family of families){
@@ -193,8 +202,22 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
   function pick(id,rn,focus=false){
     checkpoint=id;[target,arm]=sequence[rn];renderRecord(focus);
   }
+  function deselect() {
+    checkpoint=null;
+    renderRecord(true);
+  }
+  el("deselect").addEventListener("click",deselect);
+  root.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && checkpoint!==null && e.target.closest("#a2-matrix, #a2-record-detail")){
+      e.preventDefault();
+      deselect();
+    }
+  });
   el("matrix").addEventListener("click",e=>{
-    const cell=e.target.closest("button[data-c]");if(cell)pick(Number(cell.dataset.c),Number(cell.dataset.r));
+    const cell=e.target.closest("button[data-c]");
+    if (!cell) return;
+    if (cell.getAttribute("aria-pressed")==="true") deselect();
+    else pick(Number(cell.dataset.c),Number(cell.dataset.r));
   });
   el("matrix").addEventListener("keydown",e=>{
     const cell=e.target.closest("button[data-c]");if(!cell)return;
@@ -208,10 +231,19 @@ const names = {hidden:"Rule hidden", shown:"Rule shown", whole:"Whole word", fir
     e.preventDefault();
     pick(visible[Math.max(0,Math.min(visible.length-1,position))],Math.max(0,Math.min(sequence.length-1,rn)),true);
   });
-  el("jump-target").addEventListener("change",()=>{target=el("jump-target").value;if(checkpoint===null)checkpoint=visible[0];renderRecord()});
+  el("jump-target").addEventListener("change",()=>{
+    target=el("jump-target").value;
+    checkpoint=null;
+    renderRecord();
+    el("matrix").querySelector('.wordname[aria-current="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
   el("prev-model").onclick=()=>{checkpoint=visible[visible.indexOf(checkpoint)-1];renderRecord()};
   el("next-model").onclick=()=>{checkpoint=visible[visible.indexOf(checkpoint)+1];renderRecord()};
-  const rowId=new URLSearchParams(location.search).get("row"),linked=D.rows.find(r=>r[2]&&String(r[0])===rowId);
-  initialize(linked?linked[2]:2);
-  if(linked){target=linked[4].toUpperCase();arm=linked[5];checkpoint=linked[3];renderRecord();}
+  root.closest("[data-panel]").addEventListener("panelenter",()=>{
+    mode="map";
+    families.forEach(f=>checked.add(f));
+    el("filter").open=false;
+    initialize(2);
+    el("matrix-wrap").scrollLeft=0;
+  });
 })();
