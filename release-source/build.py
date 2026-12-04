@@ -122,7 +122,8 @@ def main():
     copy(HERE / 'deploy-pages.yml', repo / '.github/workflows/pages.yml')
     copy(HERE / 'PUBLISH.md', repo / 'README.md')
     copy(HERE / 'web/MODELS.md', repo / 'MODELS.md')
-    for name in ('build.py', 'verify.py', 'replay_offline.py', 'test_ui.cjs', 'README.md', 'suite_export.py'):
+    for name in ('build.py', 'verify.py', 'replay_offline.py', 'test_ui.cjs', 'README.md', 'suite_export.py',
+                 'prepare_legacy_pages.py'):
         copy(HERE / name, repo / 'release-source' / name)
     shutil.copytree(HERE / 'web', repo / 'release-source/web', ignore=shutil.ignore_patterns('suite'))
     suite_source = repo / 'release-source/web/suite'
