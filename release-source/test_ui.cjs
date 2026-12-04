@@ -55,7 +55,7 @@ for (const page of pages) {
   const globalNav = masthead.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)[1];
   const globalLinks = [...globalNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
-    ['About Me', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
+    ['Home', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
     ['Football Play Generation', portfolioRoot + 'projects/football-play-generation/'],
     ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../missing-letters/index.html' : 'missing-letters/index.html'],
     ['Miscellaneous', portfolioRoot + 'miscellaneous/']
