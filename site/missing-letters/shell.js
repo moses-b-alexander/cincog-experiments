@@ -30,7 +30,6 @@
       if (link.dataset.view === active) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     }
-    document.title = (active === "atlas" ? "Checkpoint atlas" : "Probability bench")+" · Missing Letters · CINCOG";
   }
   function syncAppearanceLinks() {
     const href = decorate(new URL(location.href));

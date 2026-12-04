@@ -31,7 +31,9 @@ for (const [hash, query, expected] of [
   vm.runInNewContext(redirect, {location:{hash, search:query, replace:url => { destination=url; }}});
   assert.equal(destination, expected);
 }
-const oldGraph = fs.readFileSync(path.join(root, 'word-graphs.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const graphRedirect = fs.readFileSync(path.join(root, 'word-graphs.html'), 'utf8');
+assert.match(graphRedirect, /<title>Missing Letter Probabilities<\/title>/);
+const oldGraph = graphRedirect.match(/<script>([\s\S]*?)<\/script>/)[1];
 for (const [hash,search,target] of [
   ['', '', 'missing-letters/word-graphs.html'],
   ['#explore','?bank=parity_default&word=earnings','missing-letters/word-graphs.html?bank=parity_default&word=earnings#explore'],
@@ -66,6 +68,7 @@ for (const page of pages) {
   ], page + ' has inconsistent site navigation');
   assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
   const current = page === 'missing-letters/index.html' ? 'page' : 'location';
+  assert.equal(body.match(/<head>[\s\S]*?<title>([^<]*)<\/title>/)[1], globalLinks[3][2], page + ' tab title must match its project');
   assert(globalLinks[3][0].includes('aria-current="' + current + '"'));
   assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
   for (const id of ['theme', 'font']) {
