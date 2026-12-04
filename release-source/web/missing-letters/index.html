@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play · Missing Letters · CINCOG</title><link rel="stylesheet" href="routes.css"><link rel="stylesheet" href="play.css"><script src="shell.js"></script><script src="lab-records.js"></script></head><body><a class="ml-skip" href="#content">Skip to content</a><header class="shell-header">
+<div class="shell-top"><div class="shell-tools"><a class="site-home" href="../index.html">Cincog overview</a>
+<div class="shell-appearance"><label>Theme <select id="pref-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Font <select id="pref-font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div></div></div>
+<div class="shell-bar"><a class="shell-brand" href="index.html">CINCOG<small><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</small></a><nav aria-label="Missing Letters"></nav></div></header><main class="route-main" id="content">
+<div class="pl-intro" id="play-pilot">
+<div class="pl-kicker">Missing Letters · Kev pilot</div>
+<div class="pl-hero"><h1>Can you recover the word?</h1><p>Take Kev’s seat. The host picked an eight-letter word from the menu and kept the first four letters. Which word would you choose?</p></div>
+<section aria-label="Try Kev’s clue" class="pl-ticket">
+<div class="pl-board">
+<div class="pl-board-meta"><span>Clue received</span></div>
+<div aria-label="First four letters, BASE" class="pl-tiles" id="pl-tiles" role="img"></div>
+<div class="pl-board-foot"><strong id="pl-rule">First four letters</strong><small>64 words in the menu</small></div>
+</div>
+<form class="pl-input" id="pl-form">
+<span class="pl-meta">Your decision</span><label class="pl-question" for="pl-select">Which word did the host pick?</label>
+<select id="pl-select"><option value="">Choose a word</option></select>
+<p class="pl-answer-error" hidden="" id="pl-error">Choose a word from the menu first.</p>
+<button class="pl-primary" type="submit">Check my choice</button>
+<button class="pl-link-button" id="pl-skip" type="button">Reveal the answer</button>
+</form>
+<div class="pl-input" hidden="" id="pl-feedback">
+<span class="pl-meta">Host’s word</span><h2 id="pl-target" tabindex="-1"></h2><p id="pl-response"></p>
+<button class="pl-link-button" id="pl-again" type="button">Reset the clue</button>
+</div>
+</section>
+<section aria-labelledby="pl-results-title" class="pl-results" hidden="" id="pl-result">
+<div class="pl-heading">
+<div><span class="pl-meta">Recorded choices</span><h2 id="pl-results-title">What Kev chose</h2></div>
+<div aria-label="Inspect a recorded clue" class="pl-tabs" role="group">
+<button aria-pressed="false" data-pl-view="whole" type="button">Whole word</button>
+<button aria-pressed="true" data-pl-view="first" type="button">First four</button>
+<button aria-pressed="false" data-pl-view="last" type="button">Last four</button>
+</div>
+</div>
+<div aria-live="polite" class="pl-results-grid">
+<div><h3 id="pl-headline"></h3><p id="pl-explain"></p><details id="pl-why" hidden><summary>Why BASEBALL?</summary><p><span id="pl-share"></span> The reply records Kev’s preference. Testing whether Kev already favored BASEBALL would require a comparison with the same menu and the clue withheld.</p></details></div>
+<div class="pl-chart"><h4>Probability on each word that fits</h4>
+<ul class="pl-probs" id="pl-probs"></ul>
+<p class="pl-combined"><span>All fitting words combined</span><b id="pl-mass"></b></p>
+</div>
+</div>
+<p class="pl-scope">Each bar shows a share of the full 64-word menu. Kev chose the highest-scoring word.</p>
+</section>
+<section aria-labelledby="pl-studies-title" class="pl-studies">
+<h2 id="pl-studies-title">Two questions for 47 checkpoints</h2>
+<p>Each row counts exact recoveries on matched targets.</p>
+<div class="pl-study-grid">
+<article>
+<span class="pl-card-kicker">Six letters · pair deletion</span><h3>What does knowing the rule buy?</h3>
+<p>Keep the clue fixed. Tell the receiver which pair was removed.</p>
+<dl id="pl-deletion-summary"></dl>
+</article>
+<article>
+<span class="pl-card-kicker">Eight letters · halves and alternating</span><h3>Does it matter which letters survive?</h3>
+<p>Keep the rule visible. Compare each four-letter clue with its whole-word control.</p>
+<dl id="pl-masks-summary"></dl>
+</article>
+</div><p class="pl-rate-note">Rule disclosure raised recovery from 20.21% to 27.39%, a gain of 7.18 percentage points (pp).</p>
+</section>
+<noscript>Enable JavaScript to choose a word and inspect the recorded results.</noscript>
+</div>
+<script src="play.js"></script>
+</main><footer class="shell-end"><span>CINCOG · Missing Letters</span><a class="shell-next" href="index.html">Play the Kev pilot</a></footer></body></html>

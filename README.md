@@ -2,7 +2,7 @@
 
 The [Cincog home page](https://moses-b-alexander.github.io/cincog-experiments/) introduces the project, the published Missing Letters experiment, and the planned software engineering and football hierarchy cases.
 
-[Missing Letters](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html) lets you explore which words share the same clue and which letters each rule retains. The [Methods page](https://moses-b-alexander.github.io/cincog-experiments/methods.html) describes the three registered studies, their metrics, and the approved checkpoints on the local machine.
+[Play Missing Letters](https://moses-b-alexander.github.io/cincog-experiments/missing-letters/) opens the Kev pilot. The [probability bench](https://moses-b-alexander.github.io/cincog-experiments/missing-letters/cases.html#bench) and [checkpoint atlas](https://moses-b-alexander.github.io/cincog-experiments/missing-letters/cases.html#atlas) explore the December 1 panel. The [word graphs](https://moses-b-alexander.github.io/cincog-experiments/word-graphs.html) let you explore which words share the same clue and which letters each rule retains. The [Methods page](https://moses-b-alexander.github.io/cincog-experiments/methods.html) describes the three registered studies, their metrics, and the approved checkpoints on the local machine.
 
 The [Archive](https://moses-b-alexander.github.io/cincog-experiments/archive.html) includes the original November 28 Kev BASEBALL trial, its three disclosed-rule decisions and all 14 evidence files, the five-model pilot, the recorded Kev walkthrough with its offline replay kit, and the status of the paused disclosed-half collection. The [roster](MODELS.md) gives measured GPU and host RAM allocations for all qualified models.
 

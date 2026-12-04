@@ -188,8 +188,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "6348e788adab2926b296637269c48ea309e352d22e1b5f73327e3cf6503da19e",
-      "bytes": 7119
+      "sha256": "9e098e99b7c67cd272dea12158f7f0e8060fb12a8c39cdcb375bea216604f216",
+      "bytes": 7263
     },
     {
       "path": "methods.html",
@@ -423,8 +423,103 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "3182871ce36b51681222a5c8d10bedd4f65cf38043230c4747dede5380f7c1c0",
-      "bytes": 10199
+      "sha256": "3d575d023126321ffecbb18d4f1def08f55cfc590705e7b06af179df1cc85a1e",
+      "bytes": 10347
+    },
+    {
+      "path": "missing-letters/atlas.css",
+      "sha256": "ff84698039e2419f28308e68558187765c0e1220f6e48afe13b295a1d7a4fcd7",
+      "bytes": 11902
+    },
+    {
+      "path": "missing-letters/atlas.js",
+      "sha256": "87948f1da88d11be35559ac3f8c22dcf034e0101603cc216982e9a78d2acf1c3",
+      "bytes": 13218
+    },
+    {
+      "path": "missing-letters/audit-receipts.js",
+      "sha256": "35e1738181a3fd368ad313f929a62e092f09087bb7930fc678d3a95c3bb86b4f",
+      "bytes": 60572
+    },
+    {
+      "path": "missing-letters/bench.css",
+      "sha256": "71aa68944005cca428c360ffc2d28c351b959dc0071ca469100a825f4b3a4465",
+      "bytes": 14857
+    },
+    {
+      "path": "missing-letters/bench.js",
+      "sha256": "7cb8091cd1f998a60870ad715e7020d5eacba8528a9652b89acd0116f1fe6937",
+      "bytes": 13858
+    },
+    {
+      "path": "missing-letters/cases.html",
+      "sha256": "c7b43eda195536db7607965943b20e232ee159529aa3654d2dcce004513e79ce",
+      "bytes": 10247
+    },
+    {
+      "path": "missing-letters/evidence/checksums.txt",
+      "sha256": "11519fde687c693d3d22ad47fe61968b3a9c9f40cd42468e91a9071b28a7e3c4",
+      "bytes": 341
+    },
+    {
+      "path": "missing-letters/evidence/kev.zip",
+      "sha256": "39efea58b06896a0363dc8b139d1922461762eeb0f2e01355383c9a4864f7557",
+      "bytes": 16033
+    },
+    {
+      "path": "missing-letters/evidence/records.zip",
+      "sha256": "a2a3bc9eab49874f1fd673f6f0cb08a01d8192badc816c273f8e81b62ea136a2",
+      "bytes": 6459498
+    },
+    {
+      "path": "missing-letters/evidence/scored-panel.zip",
+      "sha256": "87c41f6f575a131ff3e4f8a98974ebd78a2c139d403ab46af692b096023d8f91",
+      "bytes": 1406792
+    },
+    {
+      "path": "missing-letters/index.html",
+      "sha256": "c40d2dfed10b14bc3ecb6e33703f7c0748f2832412ba2d03d757aad9dbd7e25a",
+      "bytes": 4931
+    },
+    {
+      "path": "missing-letters/lab-records.js",
+      "sha256": "1b6de56dee76ecdbc88b7e05fd3fc4f0ac95431b39478ce176955a34a5f8ae0a",
+      "bytes": 1789686
+    },
+    {
+      "path": "missing-letters/methods.html",
+      "sha256": "35678b7393b93c5b156dd41dbe12e396997e38a68631a558161ec84e28b5117f",
+      "bytes": 6124
+    },
+    {
+      "path": "missing-letters/palette.css",
+      "sha256": "9e4bce639cf72acc0825b3fdc276ae17c7e7f55f1cb84d3a064157b2cbd45d04",
+      "bytes": 1221
+    },
+    {
+      "path": "missing-letters/play.css",
+      "sha256": "f9e634cdaa3b26c99bf45515bae69471b5bd14e5152cdaccea4c1fba7cf14f38",
+      "bytes": 7438
+    },
+    {
+      "path": "missing-letters/play.js",
+      "sha256": "be80a96905422d664f94e53262f77ba0a7b1ec5188fc95288c9a24a49144d5b2",
+      "bytes": 7037
+    },
+    {
+      "path": "missing-letters/receipts.js",
+      "sha256": "e5a04e084d9b453d19d46fda60efa2e8c14252a5bfd54d294f45f01ba1c7b5c5",
+      "bytes": 1549
+    },
+    {
+      "path": "missing-letters/routes.css",
+      "sha256": "3a1b7cddc67f9b4fd3958e20ab69784f2286a8623305e28983d5f26375ec46cb",
+      "bytes": 4658
+    },
+    {
+      "path": "missing-letters/shell.js",
+      "sha256": "4570df1a78fcfea0a308ea8f7b00c469e20e808bb74278448298f13c24de3f92",
+      "bytes": 4535
     }
   ]
 }
