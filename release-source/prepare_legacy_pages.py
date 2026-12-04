@@ -9,6 +9,12 @@ from pathlib import Path
 
 
 PORTFOLIO = "https://moses-b-alexander.github.io/projects/cincog/"
+RETIRED_PAGES = {
+    "archive.html": "missing-letters/",
+    "methods.html": "missing-letters/methods.html",
+    "pilot/": "missing-letters/",
+    "word-graphs.html": "missing-letters/word-graphs.html",
+}
 
 
 def prepare(source: Path, output: Path) -> None:
@@ -17,7 +23,8 @@ def prepare(source: Path, output: Path) -> None:
         relative = page.relative_to(output).as_posix()
         if page.name == "index.html":
             relative = relative.removesuffix("index.html")
-        destination = escape(PORTFOLIO + relative, quote=True)
+        destination = escape(PORTFOLIO + RETIRED_PAGES.get(relative, relative), quote=True)
+        suffix = "location.search" if relative in RETIRED_PAGES else "location.search + location.hash"
         page.write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -25,7 +32,7 @@ def prepare(source: Path, output: Path) -> None:
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Missing Letter Probabilities</title>
   <link rel="canonical" href="{destination}">
-  <script>location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);</script>
+  <script>location.replace(document.querySelector('link[rel="canonical"]').href + {suffix});</script>
   <noscript><meta http-equiv="refresh" content="0;url={destination}"></noscript>
   <link rel="stylesheet" href="/assets/portfolio/footer.css">
 </head>
