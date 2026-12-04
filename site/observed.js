@@ -2,8 +2,6 @@
   'use strict';
   const section = document.getElementById('observed');
   const status = document.getElementById('suite-loading');
-  const graphLink = document.querySelector('nav[aria-label="Research pages"] a[href="word-graphs.html"]');
-  const resultsLink = document.querySelector('nav[aria-label="Research pages"] a[href="word-graphs.html#observed"]');
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Load decision table';
@@ -55,12 +53,8 @@
     button.hidden = true;
   }
 
-  function markLocation() {
-    const atResults = location.hash === '#' + section.id;
-    const active = atResults ? resultsLink : graphLink;
-    (atResults ? graphLink : resultsLink).removeAttribute('aria-current');
-    active.setAttribute('aria-current', 'location');
-    if (atResults) load();
+  function loadLinkedResults() {
+    if (location.hash === '#' + section.id || location.hash.startsWith('#suite-')) load();
   }
 
   button.addEventListener('click', load);
@@ -70,6 +64,6 @@
     });
     observer.observe(button);
   }
-  window.addEventListener('hashchange', markLocation);
-  markLocation();
+  window.addEventListener('hashchange', loadLinkedResults);
+  loadLinkedResults();
 })();

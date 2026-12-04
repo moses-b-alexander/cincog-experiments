@@ -51,7 +51,7 @@
       try { history.replaceState(history.state,"",decorate(new URL(location.href))); } catch {}
     }
     const nav = document.querySelector(".shell-bar nav");
-    for (const [target,label] of [["index.html","Play"],["cases.html#bench","Probability bench"],["cases.html#atlas","Checkpoint atlas"],["methods.html","Methods"]]) {
+    for (const [target,label] of [["index.html","Recover word"],["cases.html#bench","Probability bench"],["cases.html#atlas","Checkpoint atlas"],["word-graphs.html","Word graphs"],["methods.html","Methods"]]) {
       const link = document.createElement("a");
       const [file,view] = target.split("#");
       link.textContent = label;
@@ -72,7 +72,7 @@
       });
     }
     const next = document.querySelector(".shell-next");
-    if (isResults) {next.textContent = "Methods and hardware"; next.href = "methods.html";}
+    if (isResults || path === "word-graphs.html") {next.textContent = "Methods and hardware"; next.href = "methods.html";}
     else if (path === "methods.html") {next.textContent = "Play the Kev pilot"; next.href = "index.html";}
     else {next.textContent = "Explore the results"; next.href = "cases.html#bench";}
     document.querySelectorAll("a[href]").forEach(carryAppearance);

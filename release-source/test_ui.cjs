@@ -23,16 +23,31 @@ for (const [hash, query, expected] of [
   ['#executive-summary', '', undefined],
   ['#planned-cases', '', undefined],
   ['', '?utm_source=portfolio', undefined],
-  ['', '?bank=parity_default&word=earnings', 'word-graphs.html?bank=parity_default&word=earnings'],
-  ['#observed', '', 'word-graphs.html#observed'],
+  ['', '?bank=parity_default&word=earnings', 'missing-letters/word-graphs.html?bank=parity_default&word=earnings'],
+  ['#observed', '', 'archive.html#observed'],
   ['#decision', '', 'archive.html#decision']
 ]) {
   let destination;
   vm.runInNewContext(redirect, {location:{hash, search:query, replace:url => { destination=url; }}});
   assert.equal(destination, expected);
 }
+const oldGraph = fs.readFileSync(path.join(root, 'word-graphs.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+for (const [hash,search,target] of [
+  ['', '', 'missing-letters/word-graphs.html'],
+  ['#explore','?bank=parity_default&word=earnings','missing-letters/word-graphs.html?bank=parity_default&word=earnings#explore'],
+  ['#observed','','archive.html#observed'],
+  ['#suite-pairs','','archive.html#suite-pairs']
+]) {
+  let result;
+  vm.runInNewContext(oldGraph,{location:{search,hash,replace:value=>{result=value;}}});
+  assert.equal(result,target);
+}
+const wordGraphs = fs.readFileSync(path.join(root,'missing-letters','word-graphs.html'),'utf8');
+assert.match(wordGraphs,/id="network"/);
+assert.match(wordGraphs,/src="shell\.js[^"]*"/);
+assert.doesNotMatch(wordGraphs,/id="observed"|href="(?:\.\.\/)?archive\.html"/);
 const portfolioRoot = 'https://moses-b-alexander.github.io/';
-const pages = ['index.html', 'archive.html', 'methods.html', 'word-graphs.html', 'pilot/index.html'];
+const pages = ['index.html', 'archive.html', 'methods.html', 'pilot/index.html'];
 assert.doesNotMatch(home, /<script[^>]+src="[^"]*(banks|graphs|observed|observations)\.js/);
 for (const page of pages) {
   const body = fs.readFileSync(path.join(root, page), 'utf8');
@@ -78,8 +93,7 @@ assert.deepEqual(embedded.coverage.attempts,coverage.attempts.map(({source_row,a
 assert.equal(coverage.overall.planned,1739);
 assert.equal(coverage.overall.admitted, suiteData.outcomes.filter(r => Array.isArray(r.probabilities)).length);
 assert.equal(new Set(suiteData.outcomes.map(r => r.canonical_sha256)).size,47);
-const graphPage = fs.readFileSync(path.join(root, 'word-graphs.html'), 'utf8');
-const fullPanel = graphPage.match(/<section class="suite-readout"[^>]*>([\s\S]*?)<\/section>/);
+const fullPanel = html.match(/<section class="suite-readout"[^>]*>([\s\S]*?)<\/section>/);
 if (suiteData.run_id === 'full-47-native' && coverage.overall.pending === 0) {
   assert(fullPanel, 'terminal registered suite lacks full-roster readout');
   const rowById = new Map(suiteData.outcomes.map(row => [row.row,row]));

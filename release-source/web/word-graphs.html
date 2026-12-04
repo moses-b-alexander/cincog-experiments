@@ -1,76 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Missing Letters · Word graphs · Cincog</title><link rel="stylesheet" href="styles.css?v=3"><link rel="stylesheet" href="pilot/study.css"><link rel="stylesheet" href="graphs.css">
-<link rel="stylesheet" href="appearance.css?v=5">
-<link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)"><script src="theme.js?v=3"></script><script src="graph-data.js" defer></script><script src="graphs.js?v=3" defer></script><link rel="stylesheet" href="observed.css"><script src="observed.js?v=3" defer></script></head>
-<body><a class="skip" href="#explore">Skip to graph</a><header class="global-header">
-  <div class="global-bar">
-    <nav class="global-links" aria-label="Main navigation">
-      <a href="https://moses-b-alexander.github.io/">About</a>
-      <div class="project-navigation">
-        <button type="button" class="project-toggle" id="project-toggle" aria-expanded="false" aria-controls="project-links" hidden>Projects</button>
-        <div class="project-links" id="project-links">
-          <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Air Pollution Forecasting</a>
-          <a href="https://moses-b-alexander.github.io/projects/football-play-generation/">Football Play Generation</a>
-          <a href="missing-letters/index.html" aria-current="location">Missing Letter Probabilities</a>
-        </div>
-      </div>
-      <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
-    </nav>
-    <div class="appearance-controls" role="group" aria-label="Appearance">
-      <label id="theme-control" hidden>Theme
-        <select id="theme">
-          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-        </select>
-      </label>
-      <label id="font-control" hidden>Font
-        <select id="font">
-          <option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option>
-        </select>
-      </label>
-    </div>
-  </div>
-</header>
-  <div class="case-bar">
-    <span class="case-name">Missing Letters</span>
-    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="word-graphs.html" aria-current="page">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html">Archive</a></nav>
-  </div>
-<main class="graph-page" id="explore"><section class="intro"><p class="eyebrow">Missing Letters · Word banks</p><h1>One clue, several words</h1><p class="lede">Choose a word to see which other words can produce the same clue. Each line connects two possible sources of a clue. <a href="missing-letters/index.html">Play Missing Letters</a> or <a href="missing-letters/cases.html#bench">inspect the decision probabilities</a>.</p>
-<div class="graph-controls"><label>Rule family <select id="family"></select></label><label>Word bank <select id="bank-choice"></select></label><label>Show connections <select id="graph-rule"></select></label><label>Focus word <select id="focus"></select></label></div>
-<div class="graph-examples"><span id="bank-purpose"></span><a href="?bank=six32&amp;word=surety">SURE · pair deletion</a><a href="?bank=parity_default&amp;word=earnings">EARNINGS · alternating letters</a></div>
-<div class="graph-workspace"><div class="graph-canvas">
-<div class="graph-toolbar"><div class="graph-summary" id="graph-summary" aria-live="polite"></div><button type="button" id="reset-graph">Reset graph</button></div>
-<div id="graph-scroll" class="graph-scroll" tabindex="0" role="region" aria-label="Word graph. Scroll horizontally on small screens."><svg id="network" viewBox="0 0 880 460" role="img" aria-labelledby="network-title network-desc"><title id="network-title">Word-clue network</title><desc id="network-desc">Use the focus-word menu to inspect each node and list its neighbors below.</desc></svg></div>
-<p id="neighbors" aria-live="polite"></p></div><aside class="source-panel"><div id="rule-key" hidden><h2>Clue sources</h2><p>Fractions count compatible word and rule combinations. They give the chance of each word when every word and rule is drawn independently and uniformly.</p><ul id="rule-legend" aria-label="Rule legend"></ul></div><div id="clue-detail"></div></aside></div><details><summary>Inspect the ordered vocabulary</summary><p id="words"></p><p id="swaps"></p></details></section>
-<section><h2>Information by rule</h2><p>Clue information measures what the letters reveal when the rule is known. Disclosure gain measures what the rule reveals after the letters arrive. Every word and rule is equally likely.</p>
-<div class="table-scroll"><table><thead><tr><th>Rule</th><th>Distinct clues</th><th>Word pairs</th><th>Clue information (bits)</th><th>Disclosure gain (bits)</th></tr></thead><tbody id="bank-metrics"></tbody></table></div><p id="disclosure"></p>
-<div id="deletion-comparison" hidden><h3>Rule disclosure on the 32-word bank</h3>
-<div class="result-strip"><div><small>Ideal recovery · hidden</small><strong>51 / 96</strong></div><div><small>Ideal recovery · shown</small><strong>84 / 96</strong></div><div><small>Narrowed to several words</small><strong>20 / 96</strong></div></div>
-<p>Across nine clues, revealing the deletion helps while leaving several words possible. With <b>SURE</b> and “delete last pair,” both <b>surety</b> and <b>surest</b> fit.</p></div>
-<details><summary>Bank construction and vocabulary</summary><p id="bank-notes"></p><p><a href="https://github.com/hermitdave/FrequencyWords">Subtitle word frequencies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Frequency data license</a></p></details>
-<p><a href="banks.json">Complete menus, connections and diagnostics (JSON)</a> · <a href="bank-design.zip">Design evidence and six-letter bound verifier</a> · <a href="archive.html">Archived experiments</a></p></section><section id="observed" aria-labelledby="observed-title">
-  <h2 id="observed-title">Observed decisions</h2>
-  <p>Compare what each checkpoint chose and how much probability it assigned to the target and to all words compatible with its clue. For a hidden-rule decision, the table identifies the host’s mask. C saw the clue and the possible rules.</p>
-  <!--suite-full-panel-->
-  <div id="suite-controls" hidden>
-    <div class="graph-controls">
-      <label>Study <select id="suite-study"></select></label>
-      <label>Target <select id="suite-target"></select></label>
-      <label>Letters retained <select id="suite-arm"></select></label>
-      <label>Rule disclosure <select id="suite-disclosure"></select></label>
-    </div>
-    <details class="suite-models"><summary id="suite-model-summary">Choose checkpoints</summary>
-      <div class="suite-presets"><button type="button" id="suite-all">All checkpoints</button><button type="button" id="suite-five">Original five</button><button type="button" id="suite-none">Clear selection</button></div>
-      <fieldset><legend>Checkpoints to compare</legend><div id="suite-models"></div></fieldset>
-    </details>
-    <p id="suite-denominator" role="status"></p>
-    <details id="suite-pairs"><summary>Matched comparisons</summary><p>Each comparison includes selected checkpoints and targets with at least one arm in the current view. A change requires an admitted reply for both arms.</p>
-      <div class="table-scroll"><table><caption>Mean changes across complete pairs in percentage points</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Complete / scheduled pairs</th><th scope="col">Target</th><th scope="col">Compatible set</th></tr></thead><tbody id="suite-pair-rows"></tbody></table></div>
-    </details>
-    <div class="table-scroll" tabindex="0" aria-label="Decisions, scroll horizontally on small screens"><table id="suite-table">
-      <caption id="suite-caption">Scheduled decisions</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Target · clue</th><th scope="col">Letters retained · disclosure</th><th scope="col">Choice</th><th scope="col">Target probability</th><th scope="col">Compatible mass</th><th scope="col">Evidence</th></tr></thead><tbody id="suite-rows"></tbody></table></div>
-    <div class="suite-pages"><button type="button" id="suite-prev">Previous rows</button><span id="suite-page" aria-live="polite"></span><button type="button" id="suite-next">Next rows</button></div>
-    <section id="suite-detail" aria-labelledby="suite-detail-title" hidden><h3 id="suite-detail-title" tabindex="-1"></h3><div id="suite-detail-body"></div></section>
-  </div>
-  <p id="suite-loading" hidden role="status">Loading the recorded decisions…</p><noscript><p>The full results and coverage are available below as JSON.</p></noscript>
-  <p class="suite-downloads"><a href="suite/results.json">Full outcomes, vectors and paired comparisons</a> · <a href="suite/coverage.json">Coverage, attempts and failures</a> · <a href="suite/records.zip" download>Download offline replay and receipts</a> · <a href="suite/morning.md">Run report</a> · <a href="suite/redo.json">Unresolved rows</a> · <a href="suite/checksums.json">Checksums</a> · <a href="methods.html#studies">Methods</a></p>
-</section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word graphs · Missing Letters</title>
+<script>
+  const archived = location.hash === '#observed' || location.hash.startsWith('#suite-');
+  const destination = archived ? 'archive.html' : 'missing-letters/word-graphs.html';
+  location.replace(destination + location.search + location.hash);
+</script>
+</head><body><a href="missing-letters/word-graphs.html">Open Word graphs</a></body></html>

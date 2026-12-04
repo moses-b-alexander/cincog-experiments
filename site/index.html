@@ -8,10 +8,10 @@
   <script>
     // Bookmarks from the former walkthrough still open their selected experiment.
     const homeSections = ['#home', '#executive-summary', '#missing-letters', '#planned-cases'];
-    const graphSection = ['#observed', '#explore'].includes(location.hash);
+    const graphSection = location.hash === '#explore';
     const graphQuery = /[?&](bank|word|rule)=/.test(location.search);
     if (graphSection || (!location.hash && graphQuery)) {
-      location.replace('word-graphs.html' + location.search + location.hash);
+      location.replace('missing-letters/word-graphs.html' + location.search + location.hash);
     } else if (location.hash && !homeSections.includes(location.hash)) {
       location.replace('archive.html' + location.search + location.hash);
     }
@@ -24,6 +24,7 @@
     .home-intro, .home-case, .planned-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(2rem,5vw,5rem); }
     .home-intro { padding-block:clamp(3rem,7vw,6rem); align-items:center; }
     .home-intro h1 { margin:0; }
+    .home-case .case-actions { display:grid; grid-template-columns:max-content minmax(0,max-content); align-items:center; justify-items:start; }
     .home-intro .expansion { margin:.4rem 0 0; color:var(--muted); font-size:1.15rem; }
     .home-intro h2 { font-size:1.45rem; }
     .home-page p { max-width:58ch; }
@@ -87,11 +88,11 @@
         <h2 id="missing-heading">Missing Letters</h2>
         <p>A sender supplies a word. The receiver gets a clue made from its remaining letters. How much does it help to know which letters were removed?</p>
         <p>In a game with 32 six-letter words and three deletion rules, revealing the rule raises an ideal guesser’s expected score from <strong>51 to 84 correct guesses</strong> over 96 equally likely word-and-rule combinations. The study also records how 47 decision-model checkpoints responded to selected ambiguous clues.</p>
-        <div class="action-links">
+        <div class="action-links case-actions">
           <a class="primary-link" href="missing-letters/index.html">Play Missing Letters</a>
+          <a href="missing-letters/word-graphs.html">Word graphs</a>
           <a href="missing-letters/cases.html#bench">Probability bench</a>
           <a href="missing-letters/cases.html#atlas">Checkpoint atlas</a>
-          <a href="word-graphs.html">Word graphs</a>
         </div>
       </div>
       <figure class="clue-example">

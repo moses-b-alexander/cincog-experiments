@@ -65,7 +65,7 @@
 .pl-intro .pl-study-grid dt{color:var(--muted)}
 .pl-intro .pl-study-grid dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .pl-intro .pl-study-grid dd small{font:inherit;color:var(--muted);white-space:nowrap}
-.pl-intro .pl-studies>.pl-rate-note{font-size:.87rem;margin:.8rem 0 0;color:var(--muted)}
+.pl-intro .pl-study-grid .pl-rate-note{font-size:.87rem;margin:.8rem 0 0;color:var(--muted)}
 .pl-intro :is(a,select,button):focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
 @media(max-width:750px){.pl-intro .pl-hero,.pl-intro .pl-ticket,.pl-intro .pl-results-grid,.pl-intro .pl-study-grid{grid-template-columns:1fr}.pl-intro .pl-hero{gap:.7rem}.pl-intro .pl-hero p{justify-self:start}.pl-intro .pl-board{gap:1.2rem}.pl-intro .pl-slot b{aspect-ratio:1.12;font-size:clamp(1.7rem,7vw,3.3rem)}.pl-intro .pl-study-grid{gap:1.2rem}}
 @media(max-width:380px){.pl-intro .pl-prob-row{grid-template-columns:minmax(5.3rem,1fr) minmax(1.6rem,.7fr) 3.6rem;gap:.35rem}.pl-intro .pl-board{padding:.9rem}.pl-intro .pl-slot b{aspect-ratio:.85}}

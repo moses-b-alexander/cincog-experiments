@@ -26,7 +26,7 @@
   const admitted = row => Array.isArray(row.probabilities);
   const mask = row => row.letters_retained.join(", ");
   const option = (value, label) => new Option(label, value);
-  const graphURL = r => "word-graphs.html?" + new URLSearchParams({bank:r.bank, word:r.target}) + "#explore";
+  const graphURL = r => "missing-letters/word-graphs.html?" + new URLSearchParams({bank:r.bank, word:r.target}) + "#explore";
   function fitChoices(id, label, values) {
     const select = el(id);
     const value = select.value;

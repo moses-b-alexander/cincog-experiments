@@ -139,6 +139,7 @@
   el('family').value=linked.family;
   fillBanks();
   el('bank-choice').value=linked.id;
-  bank(query.get('rule'), query.size ? query.get('word') : 'surety');
+  const graphSelection = ['bank','word','rule'].some(key => query.has(key));
+  bank(query.get('rule'), graphSelection ? query.get('word') : 'surety');
   linkReady = true;
 })();

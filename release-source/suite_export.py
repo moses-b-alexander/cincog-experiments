@@ -247,11 +247,11 @@ def render(assets, site, result, coverage):
     parts.append('</tbody><tfoot><tr><th scope="row">All three studies</th>')
     parts.extend("<td>" + format(coverage["overall"][k], ",") + "</td>" for k in fields)
     parts.append("</tr></tfoot></table></div>")
-    graph = site / "word-graphs.html"
-    graph_html = graph.read_text(encoding="utf8")
-    require(graph_html.count("<!--suite-full-panel-->") == 1, "Full-panel placement missing")
-    graph.write_text(
-        graph_html.replace("<!--suite-full-panel-->", full_panel_readout(result, coverage)),
+    archive = site / "archive.html"
+    archive_html = archive.read_text(encoding="utf8")
+    require(archive_html.count("<!--suite-full-panel-->") == 1, "Full-panel placement missing")
+    archive.write_text(
+        archive_html.replace("<!--suite-full-panel-->", full_panel_readout(result, coverage)),
         encoding="utf8",
         newline="\n",
     )

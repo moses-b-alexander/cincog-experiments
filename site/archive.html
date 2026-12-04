@@ -11,6 +11,8 @@
   <script src="theme.js?v=3"></script>
   <script src="data.js" defer></script>
   <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="observed.css">
+  <script src="observed.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to the archive</a>
@@ -44,7 +46,7 @@
 </header>
   <div class="case-bar">
     <span class="case-name">Missing Letters</span>
-    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html" aria-current="page">Archive</a></nav>
+    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="missing-letters/word-graphs.html">Word graphs</a><a href="archive.html#observed">Observed decisions</a><a href="methods.html">Methods</a><a href="archive.html" aria-current="page">Archive</a></nav>
   </div>
   <main id="top">
     <section class="intro">
@@ -122,6 +124,33 @@
       <p>Unzip the kit and run <code>python verify.py</code> to recompute the probabilities on all 64 words. The kit includes a pinned runtime and offline replay instructions.</p>
       <div class="action-links"><a class="primary-link" href="downloads/cincog-c4-reproduce.zip" download>Download the kit</a><a href="evidence/c4-kev.json">Raw trace</a><a href="downloads/SHA256SUMS.txt">Checksums</a><a href="methods.html">Methods</a></div>
     </section>
+    <section id="observed" aria-labelledby="observed-title">
+  <h2 id="observed-title">Observed decisions</h2>
+  <p>The November 29 collection records what each checkpoint chose and how much probability it assigned to the target and to all words compatible with its clue. For a hidden-rule decision, the table identifies the host’s mask. C saw the clue and the possible rules.</p>
+  <section class="suite-readout" aria-labelledby="suite-full-title"><h3 id="suite-full-title">Full roster · selected targets</h3><p>These counts use the full roster. The filters below apply to the decision table and its paired comparisons.</p><ul><li><b>Six letters.</b> Across 376 matched checkpoint–word cases, C recovered the target 76 times with the deletion rule hidden and 103 times with it shown. Disclosure changed 40 incorrect answers to correct ones and 13 correct answers to incorrect ones.</li><li><b>Eight-letter halves.</b> For BRUSHING, 24 of 47 checkpoints chose the target from BRUS, compared with 0 of 47 from HING. For PROMPTED, 3 of 47 chose the target from PROM and 27 of 47 from PTED.</li><li><b>Alternating letters.</b> Keeping positions 2, 4, 6 and 8 leaves ANNS from EARNINGS. Only EARNINGS fits that clue and rule in the 64-word menu. 10 of 47 checkpoints chose EARNINGS from ANNS, compared with 45 of 47 when they saw the whole word.</li></ul></section>
+  <div id="suite-controls" hidden>
+    <div class="graph-controls">
+      <label>Study <select id="suite-study"></select></label>
+      <label>Target <select id="suite-target"></select></label>
+      <label>Letters retained <select id="suite-arm"></select></label>
+      <label>Rule disclosure <select id="suite-disclosure"></select></label>
+    </div>
+    <details class="suite-models"><summary id="suite-model-summary">Choose checkpoints</summary>
+      <div class="suite-presets"><button type="button" id="suite-all">All checkpoints</button><button type="button" id="suite-five">Original five</button><button type="button" id="suite-none">Clear selection</button></div>
+      <fieldset><legend>Checkpoints to compare</legend><div id="suite-models"></div></fieldset>
+    </details>
+    <p id="suite-denominator" role="status"></p>
+    <details id="suite-pairs"><summary>Matched comparisons</summary><p>Each comparison includes selected checkpoints and targets with at least one arm in the current view. A change requires an admitted reply for both arms.</p>
+      <div class="table-scroll"><table><caption>Mean changes across complete pairs in percentage points</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Complete / scheduled pairs</th><th scope="col">Target</th><th scope="col">Compatible set</th></tr></thead><tbody id="suite-pair-rows"></tbody></table></div>
+    </details>
+    <div class="table-scroll" tabindex="0" aria-label="Decisions, scroll horizontally on small screens"><table id="suite-table">
+      <caption id="suite-caption">Scheduled decisions</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Target · clue</th><th scope="col">Letters retained · disclosure</th><th scope="col">Choice</th><th scope="col">Target probability</th><th scope="col">Compatible mass</th><th scope="col">Evidence</th></tr></thead><tbody id="suite-rows"></tbody></table></div>
+    <div class="suite-pages"><button type="button" id="suite-prev">Previous rows</button><span id="suite-page" aria-live="polite"></span><button type="button" id="suite-next">Next rows</button></div>
+    <section id="suite-detail" aria-labelledby="suite-detail-title" hidden><h3 id="suite-detail-title" tabindex="-1"></h3><div id="suite-detail-body"></div></section>
+  </div>
+  <p id="suite-loading" hidden role="status">Loading the recorded decisions…</p><noscript><p>The full results and coverage are available below as JSON.</p></noscript>
+  <p class="suite-downloads"><a href="suite/results.json">Full outcomes, vectors and paired comparisons</a> · <a href="suite/coverage.json">Coverage, attempts and failures</a> · <a href="suite/records.zip" download>Download offline replay and receipts</a> · <a href="suite/morning.md">Run report</a> · <a href="suite/redo.json">Unresolved rows</a> · <a href="suite/checksums.json">Checksums</a> · <a href="methods.html#studies">Methods</a></p>
+</section>
   </main>
   <footer><span>Cincog · Missing Letters</span><a href="evidence/provenance.json">Release provenance</a></footer>
   <noscript><p class="noscript">Enable JavaScript to inspect agent views and probabilities. The <a href="evidence/c4-kev.json">original trace</a> and <a href="downloads/cincog-c4-reproduce.zip">reproduction kit</a> remain available without it.</p></noscript>

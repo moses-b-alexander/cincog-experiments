@@ -42,7 +42,7 @@
 </header>
   <div class="case-bar">
     <span class="case-name">Missing Letters</span>
-    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
+    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="missing-letters/word-graphs.html">Word graphs</a><a href="archive.html#observed">Observed decisions</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
   </div>
   <main id="methods" class="methods-page">
     <section class="intro" aria-labelledby="title">
@@ -57,11 +57,11 @@
         <li><b>Eight letters · alternating positions.</b> For each matched target, label the letters retained as 1–8 (whole word), 1, 3, 5, 7 (odd), or 2, 4, 6, 8 (even). The rule is always shown. Compare each partial clue with the whole word on the same menu.</li>
       </ol>
       <p>Six-letter deletion uses eight selected target–deletion setups from the 32-word <code>six32</code> menu. The halves and alternating studies use the same ordered 64-word <code>parity_default</code> menu for DISTRESS, PROMPTED and BRUSHING. The alternating study also includes EARNINGS. Rare-menu options remain outside this schedule.</p>
-      <p><a href="word-graphs.html#observed">Explore observed decisions by checkpoint and condition.</a></p>
+      <p><a href="archive.html#observed">Explore observed decisions by checkpoint and condition.</a></p>
       <p>The November 29 collection ran serially on one local machine with Ollama’s model store on D:. The 47 checkpoints produced 1,551 fresh decisions. Each study wrote one offline Weights &amp; Biases summary. <a href="execution/manifest.json">Run settings</a> · <a href="execution/execution-audit.json">Execution audit</a> · <a href="execution/wandb-readable.json">Three W&amp;B summaries</a>. <a href="#decision-protocol">How a request became a scored decision</a> · <a href="#timing">Execution times</a></p>
       <div class="table-scroll"><table><caption>Suite coverage · full-47-native</caption><thead><tr><th scope="col">Study</th><th scope="col">Scheduled rows</th><th scope="col">Admitted rows</th><th scope="col">Requests issued</th><th scope="col">Retry requests</th><th scope="col">Rows reusing receipts</th><th scope="col">Failed rows</th><th scope="col">Unknown rows</th><th scope="col">Blocked rows</th><th scope="col">Pending rows</th></tr></thead><tbody><tr><th scope="row">Six-letter deletion</th><td>752</td><td>752</td><td>705</td><td>0</td><td>47</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Eight-letter halves</th><td>423</td><td>423</td><td>423</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Eight-letter alternating</th><td>564</td><td>564</td><td>423</td><td>0</td><td>141</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody><tfoot><tr><th scope="row">All three studies</th><td>1,739</td><td>1,739</td><td>1,551</td><td>0</td><td>188</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tfoot></table></div>
       <p><a href="suite/results.json">Full results and matched contrasts</a> · <a href="suite/coverage.json">Attempt and failure ledger</a> · <a href="suite/records.zip" download>Offline replay and receipts</a> · <a href="suite/morning.md">Run report</a> · <a href="suite/redo.json">Unresolved rows</a> · <a href="suite/checksums.json">Checksums</a></p>
-      <p>The <a href="archive.html">archive</a> records the conditions and outcomes of earlier experiments. The <a href="word-graphs.html">word graphs</a> enumerate compatible words and rules under independent uniform draws.</p>
+      <p>The <a href="archive.html">archive</a> records the conditions and outcomes of earlier experiments. The <a href="missing-letters/word-graphs.html">word graphs</a> enumerate compatible words and rules under independent uniform draws.</p>
     </section>
     <section id="decision-protocol" aria-labelledby="protocol-title">
       <h2 id="protocol-title">How a request became a scored decision</h2>

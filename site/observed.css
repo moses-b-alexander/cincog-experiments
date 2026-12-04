@@ -1,6 +1,6 @@
 #observed { scroll-margin-top: 1rem; }
-#observed .graph-controls { margin: 1.25rem 0 .75rem; }
-#observed .graph-controls label { min-width: 0; }
+#observed .graph-controls { display:flex; flex-wrap:wrap; gap:1rem; margin:1.25rem 0 .75rem; }
+#observed .graph-controls label { display:grid; gap:.25rem; font-weight:600; min-width:0; }
 #observed select { padding: .4rem; }
 .suite-models, #suite-pairs { margin: .9rem 0; }
 .suite-models summary, #suite-pairs summary { font-weight: 650; }
