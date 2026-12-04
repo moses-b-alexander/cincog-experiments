@@ -13,8 +13,8 @@
     },
     {
       "path": "appearance.css",
-      "sha256": "af77ba2754014066b1843e6665b1db8017cf722d40bb05c440820161eb762352",
-      "bytes": 3031
+      "sha256": "28b2e7871cad396949f4ffc3168c6748bf0347d63663dd72b30515252263cbcb",
+      "bytes": 3225
     },
     {
       "path": "archive/kev-known-halves/first.receipt.json",
@@ -93,7 +93,7 @@
     },
     {
       "path": "archive.html",
-      "sha256": "5a5d391a631219dd167f8fddfa20e14fc774421b91b2661231a67319acf7a36e",
+      "sha256": "f26c583f9843a190d7621fd76f791b73bb4626c82bac2a259031c448687df5f6",
       "bytes": 10924
     },
     {
@@ -188,12 +188,12 @@
     },
     {
       "path": "index.html",
-      "sha256": "ae42b455985f5f740e52a7c0c4f2d9ff2cc8e1cff2e5f887ce0e9e43524125c9",
+      "sha256": "6348e788adab2926b296637269c48ea309e352d22e1b5f73327e3cf6503da19e",
       "bytes": 7119
     },
     {
       "path": "methods.html",
-      "sha256": "b8cbcef38b532b90f33d102014698af564d15abb9a336a3f1af5d6b510acb856",
+      "sha256": "ac9134040ed13b7a1e7dcc66ef25f772e17610e27bb11ac262d438070a13587c",
       "bytes": 26528
     },
     {
@@ -218,7 +218,7 @@
     },
     {
       "path": "pilot/index.html",
-      "sha256": "ad39f604e95f1da40c29e6976475eeaf44eb45e14e08542b1e9ec0f01206f860",
+      "sha256": "9f795d49588adffe768fcf501a9802796a3feec4195d26caba38ba398933179b",
       "bytes": 6547
     },
     {
@@ -423,7 +423,7 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "e88280cc77d112241e855a35570d33558fa167dcc928bae91041d184a756498c",
+      "sha256": "3182871ce36b51681222a5c8d10bedd4f65cf38043230c4747dede5380f7c1c0",
       "bytes": 10199
     }
   ]
