@@ -1,10 +1,10 @@
 (() => {
-  const {banks,labels}=window.MISSING_LETTERS_GRAPH || window.C4_BANKS;
+  const {banks,labels}=window.MISSING_LETTERS_GRAPH;
   const el=id=>document.getElementById(id);
   const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
   const svg=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
   function fill(id,items){el(id).replaceChildren(...items.map(([v,l])=>new Option(l,v)))}
-  const current=()=>banks.find(b=>b.id===el('bank-choice').value);
+  const current=()=>banks.find(b=>b.id===el('family').value);
   const styles = {first:1, last:2, odd:3, even:4, delete_first:1, delete_middle:3, delete_last:2};
   const retained = {
     first: '1–4', last: '5–8', odd: '1, 3, 5, 7', even: '2, 4, 6, 8',
@@ -39,15 +39,6 @@
     }
     card.append(section);
   }
-  let linkReady = false;
-  function updateLink(bank, rule, focus) {
-    if (!linkReady || location.protocol === 'file:') return;
-    const url = new URL(location.href);
-    url.searchParams.set('bank',bank);
-    if (focus) url.searchParams.set('word',focus); else url.searchParams.delete('word');
-    if (rule !== 'hidden') url.searchParams.set('rule',rule); else url.searchParams.delete('rule');
-    history.replaceState(null,'',url);
-  }
   function reset() {
     el('focus').value = '';
     el('graph-rule').value = 'hidden';
@@ -56,13 +47,10 @@
   function render(){
     const b=current(),rule=el('graph-rule').value,f=el('focus').value;
     el('reset-graph').disabled = !f && rule === 'hidden';
-    updateLink(b.id,rule,f);
     const edges=b.edges.filter(e=>rule==='hidden'||(rule==='shown'?e.same.length:e.same.includes(rule)));
     const neighbors=new Set(edges.filter(e=>e.a===f||e.b===f).map(e=>e.a===f?e.b:e.a));
     el('bank-purpose').textContent=b.purpose;
     el('words').textContent=b.words.join(', ');
-    const pair=banks.find(other=>other.family===b.family&&other.name==='Default');
-    el('swaps').textContent=(b.name==='Rare included'&&pair)?'Changed slots · '+b.words.flatMap((w,i)=>pair.words[i]===w?[]:[pair.words[i]+' → '+w]).join(', '):'';
     el('graph-summary').textContent=b.words.length+' words · '+edges.length+' linked pairs · '+(rule==='hidden'?'Rule hidden':rule==='shown'?'Same-rule links':labels[rule]);
     const chart=el('network');chart.querySelector('g')?.remove();
     const group=svg('g',{});chart.append(group);
@@ -113,33 +101,40 @@
     el('disclosure').textContent='Mean disclosure gain · '+b.disclosure_bits.toFixed(3)+' bits per assignment. Lowest rule-specific mean · '+Math.min(...Object.values(b.metrics).map(m=>m.disclosure_bits)).toFixed(3)+' bits.';
     el('bank-notes').textContent=b.notes;
     el('deletion-comparison').hidden = !b.ideal_recovery;
+    const scroll=el('graph-scroll');
     if (f) {
-      const scroll=el('graph-scroll');
       const focusX=b.positions[f][0]*chart.getBoundingClientRect().width/880;
       scroll.scrollLeft=focusX-scroll.clientWidth/2;
-    }
+    } else scroll.scrollLeft = 0;
   }
-  function bank(rule = 'hidden', word = '') {
-    const b=current();fill('graph-rule',[['hidden','Rule hidden'],['shown','Same rule'],...b.rules.map(r=>[r,labels[r]])]);
-    fill('focus',[['','All words'],...[...b.words].sort().map(w=>[w,w])]);
-    if (['hidden','shown',...b.rules].includes(rule)) el('graph-rule').value=rule;
-    if (b.words.includes(word)) el('focus').value=word;
+  function selectFamily(id, word = '') {
+    el('family').value = id;
+    const b = current();
+    fill('graph-rule', [['hidden','Rule hidden'], ['shown','Same rule'], ...b.rules.map(r=>[r,labels[r]])]);
+    fill('focus', [['','All words'], ...[...b.words].sort().map(w=>[w,w])]);
+    el('graph-rule').value = 'hidden';
+    el('focus').value = word;
     render();
   }
-  function fillBanks(){fill('bank-choice',banks.filter(b=>b.family===el('family').value).map(b=>[b.id,b.name]))}
-  fill('family',[...new Set(banks.map(b=>b.family))].map(f=>[f,f]));
-  el('family').addEventListener('change',()=>{fillBanks();bank()});
-  el('bank-choice').addEventListener('change',()=>bank());
+  fill('family', banks.map(b => [b.id,b.family]));
+  el('family').addEventListener('change', () => selectFamily(el('family').value));
+  for (const button of document.querySelectorAll('.graph-examples button')) {
+    button.addEventListener('click', () => selectFamily(button.dataset.bank, button.dataset.word));
+  }
   el('reset-graph').addEventListener('click',reset);
   el('network').addEventListener('click',reset);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && !el('reset-graph').disabled) reset()});
-  el('graph-rule').addEventListener('change',render);el('focus').addEventListener('change',render);
-  const query=new URLSearchParams(location.search);
-  const linked=banks.find(b=>b.id===query.get('bank')) || banks.find(b=>b.id==='six32');
-  el('family').value=linked.family;
-  fillBanks();
-  el('bank-choice').value=linked.id;
-  const graphSelection = ['bank','word','rule'].some(key => query.has(key));
-  bank(query.get('rule'), graphSelection ? query.get('word') : 'surety');
-  linkReady = true;
+  el('graph-rule').addEventListener('change', () => {
+    el('focus').value = '';
+    render();
+  });
+  el('focus').addEventListener('change',render);
+
+  // Historical links still choose their rule family. Every visit begins with all words.
+  const linkedBank = (new URLSearchParams(location.search).get('bank') || 'six32').replace(/_rare$/, '_default');
+  const entryFamily = banks.some(b => b.id === linkedBank) ? linkedBank : 'six32';
+  selectFamily(entryFamily);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) selectFamily(entryFamily);
+  });
 })();

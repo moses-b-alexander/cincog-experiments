@@ -8,7 +8,7 @@
 .graph-page h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -.035em; }
 .graph-page h3 { letter-spacing: -.02em; }
 .graph-controls {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem 1rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem 1rem;
   padding: .9rem 1rem 1rem; margin: 1.2rem 0 .65rem;
   border: 1px solid var(--line); border-radius: .5rem; background: var(--surface);
 }
@@ -22,6 +22,11 @@
 #bank-purpose { color: var(--muted); margin: .6rem 0 .35rem; }
 .graph-examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
 .graph-examples span { font-weight: 650; }
+.graph-examples button {
+  padding: .2rem 0; border: 0; background: none; color: var(--accent); font: inherit;
+  text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+}
+.graph-workspace:not(.has-focus) #network { min-width: 0; }
 .graph-workspace.has-focus { grid-template-columns: minmax(0,1.85fr) minmax(17rem,1fr); }
 .graph-toolbar { margin: 0 0 .55rem; }
 .graph-toolbar .graph-summary { margin: 0; }

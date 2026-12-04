@@ -44,29 +44,38 @@ for (const [hash,search,target] of [
 }
 const wordGraphs = fs.readFileSync(path.join(root,'missing-letters','word-graphs.html'),'utf8');
 assert.match(wordGraphs,/id="network"/);
+assert.doesNotMatch(wordGraphs,/id="bank-choice"/);
 assert.match(wordGraphs,/src="shell\.js[^"]*"/);
 assert.doesNotMatch(wordGraphs,/id="observed"|href="(?:\.\.\/)?archive\.html"/);
 const portfolioRoot = 'https://moses-b-alexander.github.io/';
-const pages = ['index.html', 'archive.html', 'methods.html', 'pilot/index.html'];
+const gamePages = ['missing-letters/index.html', 'missing-letters/cases.html', 'missing-letters/word-graphs.html', 'missing-letters/methods.html'];
+const pages = ['index.html', 'archive.html', 'methods.html', 'pilot/index.html', ...gamePages];
 assert.doesNotMatch(home, /<script[^>]+src="[^"]*(banks|graphs|observed|observations)\.js/);
 for (const page of pages) {
   const body = fs.readFileSync(path.join(root, page), 'utf8');
   const masthead = body.match(/<header class="global-header">([\s\S]*?)<\/header>/)[1];
   const globalNav = masthead.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)[1];
   const globalLinks = [...globalNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  const gameRoute = gamePages.includes(page);
+  const gameHome = path.posix.relative(path.posix.dirname(page), 'missing-letters/index.html');
   assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
     ['Home', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
     ['Football Play Generation', portfolioRoot + 'projects/football-play-generation/'],
-    ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../missing-letters/index.html' : 'missing-letters/index.html'],
+    ['Missing Letter Probabilities', gameHome],
     ['Miscellaneous', portfolioRoot + 'miscellaneous/']
   ], page + ' has inconsistent site navigation');
   assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
-  assert(globalLinks[3][0].includes('aria-current="location"'));
+  const current = page === 'missing-letters/index.html' ? 'page' : 'location';
+  assert(globalLinks[3][0].includes('aria-current="' + current + '"'));
   assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
   }
-  if (page !== 'index.html') {
+  if (gameRoute) {
+    assert(body.includes('href="../index.html" aria-label="Cincog overview"'));
+    const nav = body.match(/<nav aria-label="Missing Letters">([\s\S]*?)<\/nav>/)[1];
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(m => m[1]), ['Recover word', 'Probability bench', 'Checkpoint atlas', 'Word graphs', 'Methods']);
+  } else if (page !== 'index.html') {
     const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
     assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Cincog overview', 'Word graphs', 'Observed decisions', 'Methods', 'Archive']);
   }
@@ -135,6 +144,11 @@ for (const [arm, expected] of Object.entries({whole: 15, elide_second: 6, elide_
 }
 const graphs = JSON.parse(fs.readFileSync(path.join(root, 'banks.json'), 'utf8')).banks;
 assert.equal(graphs.length, 6);
+const graphContext = {window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(root, 'graph-data.js'), 'utf8'), graphContext);
+const graphMenus = Array.from(graphContext.window.MISSING_LETTERS_GRAPH.banks);
+assert.deepEqual(graphMenus.map(bank => bank.id), ['original', 'halves_default', 'parity_default', 'six32']);
+assert.equal(new Set(graphMenus.map(bank => bank.family)).size, graphMenus.length);
 assert(graphs.find(bank => bank.id === 'parity_default').words.includes('baseball'));
 const expanded = graphs.find(bank => bank.id === 'six32');
 assert.equal(new Set(expanded.words).size, 32);

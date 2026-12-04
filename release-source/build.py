@@ -30,12 +30,14 @@ def copy(src, dst):
 
 
 def write_graph_data(site):
-    """Publish only the bank fields the interactive graph reads."""
+    """Publish the interactive graph's menus, leaving all variants in banks.json."""
     data = json.loads((site / 'banks.json').read_bytes())
-    fields = ('id', 'family', 'name', 'purpose', 'notes', 'words', 'rules', 'clues',
+    fields = ('id', 'family', 'purpose', 'notes', 'words', 'rules', 'clues',
               'positions', 'labels', 'metrics', 'disclosure_bits', 'ideal_recovery')
     banks = []
     for bank in data['banks']:
+        if bank['name'] == 'Rare included':
+            continue
         graph = {key: bank[key] for key in fields if key in bank}
         graph['edges'] = [{key: edge[key] for key in ('a', 'b', 'same')} for edge in bank['edges']]
         banks.append(graph)

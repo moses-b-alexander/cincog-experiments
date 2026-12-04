@@ -4,26 +4,63 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Word graphs · Missing Letters · CINCOG</title>
   <meta name="description" content="Explore which words produce the same clue and how knowing the rule changes the possible answers.">
-  <link rel="stylesheet" href="routes.css">
+  <link rel="stylesheet" href="routes.css?v=3">
   <link rel="stylesheet" href="../graphs.css">
-  <link rel="stylesheet" href="word-graphs.css">
-  <script src="shell.js?v=2"></script>
-  <script src="../graph-data.js" defer></script><script src="../graphs.js?v=4" defer></script>
+  <link rel="stylesheet" href="word-graphs.css?v=2">
+  <link rel="stylesheet" href="../appearance.css?v=6">
+  <link rel="stylesheet" href="../dark.css" id="dark-palette" media="screen and (prefers-color-scheme: dark)">
+  <script src="../theme.js?v=3"></script>
+  <script src="shell.js?v=3"></script>
+  <script src="../graph-data.js?v=2" defer></script><script src="../graphs.js?v=5" defer></script>
 </head>
-<body><a class="ml-skip" href="#content">Skip to content</a><header class="shell-header">
-<div class="shell-top"><div class="shell-tools"><a class="site-home" href="../index.html">Cincog overview</a>
-<div class="shell-appearance"><label>Theme <select id="pref-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-<label>Font <select id="pref-font"><option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label></div></div></div>
-<div class="shell-bar"><a class="shell-brand" href="index.html">CINCOG<small><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</small></a><nav aria-label="Missing Letters"></nav></div></header><main class="route-main graph-page" id="content">
+<body><a class="ml-skip" href="#content">Skip to content</a><header class="global-header">
+  <div class="global-bar">
+    <nav class="global-links" aria-label="Main navigation">
+      <a href="https://moses-b-alexander.github.io/">Home</a>
+      <div class="project-navigation">
+        <button type="button" class="project-toggle" id="project-toggle" aria-expanded="false" aria-controls="project-links" hidden>Projects</button>
+        <div class="project-links" id="project-links">
+          <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Air Pollution Forecasting</a>
+          <a href="https://moses-b-alexander.github.io/projects/football-play-generation/">Football Play Generation</a>
+          <a href="index.html" aria-current="location">Missing Letter Probabilities</a>
+        </div>
+      </div>
+      <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
+    </nav>
+    <div class="appearance-controls" role="group" aria-label="Appearance">
+      <label id="theme-control" hidden>Theme
+        <select id="theme">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
+      <label id="font-control" hidden>Font
+        <select id="font">
+          <option value="system">System sans</option><option value="serif">Serif</option><option value="mono">Monospace</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+<div class="shell-bar">
+  <a class="shell-brand" href="../index.html" aria-label="Cincog overview">CINCOG<small><b>C</b>ommunication <b>in</b> <b>Co</b>ordinated <b>G</b>ames</small></a>
+  <nav aria-label="Missing Letters">
+    <a href="index.html">Recover word</a>
+    <a href="cases.html#bench" data-view="bench">Probability bench</a>
+    <a href="cases.html#atlas" data-view="atlas">Checkpoint atlas</a>
+    <a href="word-graphs.html" aria-current="page">Word graphs</a>
+    <a href="methods.html">Methods</a>
+  </nav>
+</div>
+<main class="route-main graph-page" id="content">
 <section id="explore" aria-labelledby="graph-title">
 <h1 id="graph-title">Word graphs</h1>
 <p class="graph-lede">Two words are connected when they can produce the same clue. Select a word to see which letters match and which answers each rule allows.</p>
-<div class="graph-controls"><label>Rule family <select id="family"></select></label><label>Word bank <select id="bank-choice"></select></label><label>Show connections <select id="graph-rule"></select></label><label>Focus word <select id="focus"></select></label></div>
-<p id="bank-purpose"></p><div class="graph-examples"><span>Try a word</span><a href="?bank=six32&amp;word=surety">SURETY · pair deletion</a><a href="?bank=parity_default&amp;word=earnings">EARNINGS · alternating letters</a></div>
+<div class="graph-controls"><label>Rule family <select id="family" autocomplete="off"></select></label><label>Show connections <select id="graph-rule" autocomplete="off"></select></label><label>Focus word <select id="focus" autocomplete="off"></select></label></div>
+<p id="bank-purpose"></p><div class="graph-examples"><span>Try a word</span><button type="button" data-bank="six32" data-word="surety">SURETY · pair deletion</button><button type="button" data-bank="parity_default" data-word="earnings">EARNINGS · alternating letters</button></div>
 <div class="graph-workspace"><div class="graph-canvas">
 <div class="graph-toolbar"><div class="graph-summary" id="graph-summary" aria-live="polite"></div><button type="button" id="reset-graph">Reset graph</button></div>
-<div id="graph-scroll" class="graph-scroll" tabindex="0" role="region" aria-label="Word graph. Scroll horizontally on small screens."><svg id="network" viewBox="0 0 880 460" role="img" aria-labelledby="network-title network-desc"><title id="network-title">Word-clue network</title><desc id="network-desc">Use the focus-word menu to inspect each node and list its neighbors below.</desc></svg></div>
-<p id="neighbors" aria-live="polite"></p></div><aside class="source-panel"><div id="rule-key" hidden><h2>Clue sources</h2><p>Each fraction is the chance of a word given the clue, assuming the host draws words and rules independently and uniformly.</p><ul id="rule-legend" aria-label="Rule legend"></ul></div><div id="clue-detail"></div></aside></div><details><summary>Inspect the ordered vocabulary</summary><p id="words"></p><p id="swaps"></p></details></section>
+<div id="graph-scroll" class="graph-scroll" tabindex="0" role="region" aria-label="Word graph. A focused word can be explored by scrolling horizontally on small screens."><svg id="network" viewBox="0 0 880 460" role="img" aria-labelledby="network-title network-desc"><title id="network-title">Word-clue network</title><desc id="network-desc">Use the focus-word menu to inspect each node and list its neighbors below.</desc></svg></div>
+<p id="neighbors" aria-live="polite"></p></div><aside class="source-panel"><div id="rule-key" hidden><h2>Clue sources</h2><p>Each fraction is the chance of a word given the clue, assuming the host draws words and rules independently and uniformly.</p><ul id="rule-legend" aria-label="Rule legend"></ul></div><div id="clue-detail"></div></aside></div><details><summary>Inspect the ordered vocabulary</summary><p id="words"></p></details></section>
 <section class="graph-metrics" aria-labelledby="metrics-title"><h2 id="metrics-title">Information by rule</h2><p>Clue information measures what the letters reveal when the rule is known. Disclosure gain measures what the rule reveals after the letters arrive. Every word and rule is equally likely.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Information by rule"><table><thead><tr><th scope="col">Rule</th><th scope="col">Distinct clues</th><th scope="col">Word pairs</th><th scope="col">Clue information (bits)</th><th scope="col">Disclosure gain (bits)</th></tr></thead><tbody id="bank-metrics"></tbody></table></div><p id="disclosure"></p>
 <div id="deletion-comparison" hidden><h3>Rule disclosure on the 32-word bank</h3>
