@@ -6,9 +6,9 @@
   <meta name="description" content="The Windows hardware, Ollama interfaces, context settings and probability measurements used in Missing Letters.">
   <title>Missing Letters hardware and scoring methods · Cincog</title>
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="appearance.css?v=3">
+  <link rel="stylesheet" href="appearance.css?v=4">
 <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
-  <script src="theme.js?v=2"></script>
+  <script src="theme.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#methods">Skip to the methods</a>
@@ -16,8 +16,14 @@
   <div class="global-bar">
     <nav class="global-links" aria-label="Main navigation">
       <a href="https://moses-b-alexander.github.io/">About</a>
-      <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Doctoral thesis</a>
-      <a href="index.html" aria-current="location">Cincog</a>
+      <div class="project-navigation">
+        <button type="button" class="project-toggle" id="project-toggle" aria-expanded="false" aria-controls="project-links" hidden>Projects</button>
+        <div class="project-links" id="project-links">
+          <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Air Pollution Forecasting</a>
+          <a href="https://moses-b-alexander.github.io/projects/football-play-generation/">Football Play Generation</a>
+          <a href="word-graphs.html" aria-current="location">Missing Letter Probabilities</a>
+        </div>
+      </div>
       <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
     </nav>
     <div class="appearance-controls" role="group" aria-label="Appearance">
@@ -36,7 +42,7 @@
 </header>
   <div class="case-bar">
     <span class="case-name">Missing Letters</span>
-    <nav aria-label="Research pages"><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
+    <nav aria-label="Research pages"><a href="index.html#executive-summary">Cincog overview</a><a href="word-graphs.html">Word graphs</a><a href="word-graphs.html#observed">Observed decisions</a><a href="methods.html" aria-current="page">Methods</a><a href="archive.html">Archive</a></nav>
   </div>
   <main id="methods" class="methods-page">
     <section class="intro" aria-labelledby="title">

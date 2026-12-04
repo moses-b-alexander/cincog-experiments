@@ -17,9 +17,9 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="appearance.css?v=3">
+  <link rel="stylesheet" href="appearance.css?v=4">
   <link id="dark-palette" rel="stylesheet" href="dark.css" media="screen and (prefers-color-scheme: dark)">
-  <script src="theme.js?v=2"></script>
+  <script src="theme.js?v=3"></script>
   <style>
     .home-intro, .home-case, .planned-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(2rem,5vw,5rem); }
     .home-intro { padding-block:clamp(3rem,7vw,6rem); align-items:center; }
@@ -45,8 +45,14 @@
   <div class="global-bar">
     <nav class="global-links" aria-label="Main navigation">
       <a href="https://moses-b-alexander.github.io/">About</a>
-      <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Doctoral thesis</a>
-      <a href="index.html" aria-current="page">Cincog</a>
+      <div class="project-navigation">
+        <button type="button" class="project-toggle" id="project-toggle" aria-expanded="false" aria-controls="project-links" hidden>Projects</button>
+        <div class="project-links" id="project-links">
+          <a href="https://moses-b-alexander.github.io/projects/doctoral-thesis/">Air Pollution Forecasting</a>
+          <a href="https://moses-b-alexander.github.io/projects/football-play-generation/">Football Play Generation</a>
+          <a href="word-graphs.html" aria-current="location">Missing Letter Probabilities</a>
+        </div>
+      </div>
       <a href="https://moses-b-alexander.github.io/miscellaneous/">Miscellaneous</a>
     </nav>
     <div class="appearance-controls" role="group" aria-label="Appearance">
@@ -72,7 +78,7 @@
       <section id="executive-summary" aria-labelledby="summary-heading">
         <h2 id="summary-heading">Executive summary</h2>
         <p>How does a message change someone’s next decision? Cincog uses games where each participant sees only part of the situation. The experiment records what each player saw, what they chose, and how well the group did under the game’s rules.</p>
-        <p>In Missing Letters, models guessed a word from a partial clue. Across 376 paired trials on selected six-letter words, they recovered the target 76 times with the deletion rule hidden and 103 times when told which pair of positions was removed.</p>
+        <p>In <a href="word-graphs.html">Missing Letters</a>, models guessed a word from a partial clue. Across <a href="word-graphs.html#observed">376 paired trials</a> on selected six-letter words, they recovered the target 76 times with the deletion rule hidden and 103 times when told which pair of positions was removed.</p>
       </section>
     </header>
 

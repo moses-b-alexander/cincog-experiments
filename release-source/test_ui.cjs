@@ -40,16 +40,20 @@ for (const page of pages) {
   const globalNav = masthead.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)[1];
   const globalLinks = [...globalNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(globalLinks.map(m => [m[2], m[1]]), [
-    ['About', portfolioRoot], ['Doctoral thesis', portfolioRoot + 'projects/doctoral-thesis/'],
-    ['Cincog', page.startsWith('pilot/') ? '../index.html' : 'index.html'],
+    ['About', portfolioRoot], ['Air Pollution Forecasting', portfolioRoot + 'projects/doctoral-thesis/'],
+    ['Football Play Generation', portfolioRoot + 'projects/football-play-generation/'],
+    ['Missing Letter Probabilities', page.startsWith('pilot/') ? '../word-graphs.html' : 'word-graphs.html'],
     ['Miscellaneous', portfolioRoot + 'miscellaneous/']
   ], page + ' has inconsistent site navigation');
+  assert.equal(globalLinks.filter(m => m[0].includes('aria-current')).length, 1);
+  assert(globalLinks[3][0].includes('aria-current="' + (page === 'word-graphs.html' ? 'page' : 'location') + '"'));
+  assert.match(globalNav, /<button\b[^>]*aria-controls="project-links"[^>]*>Projects<\/button>/);
   for (const id of ['theme', 'font']) {
     assert(masthead.includes('id="' + id + '-control"') && masthead.includes('<select id="' + id + '"'), page + ' lacks ' + id);
   }
   if (page !== 'index.html') {
     const nav = body.match(/<nav aria-label="Research pages">(.*?)<\/nav>/s)[1];
-    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Word graphs', 'Observed decisions', 'Methods', 'Archive']);
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(m => m[1]), ['Cincog overview', 'Word graphs', 'Observed decisions', 'Methods', 'Archive']);
   }
   for (const [,ref] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^[a-z]+:/i.test(ref)) continue;
@@ -201,6 +205,12 @@ const themeScript = fs.readFileSync(path.join(root, 'theme.js'), 'utf8');
 const themeDocument = new Element();
 themeDocument.getElementById = document.getElementById;
 themeDocument.documentElement = {dataset: {}};
+const projectToggle = el('project-toggle');
+const projectGroup = new Element();
+projectToggle.parentElement = projectGroup;
+projectToggle.getAttribute = key => projectToggle.attrs[key];
+projectToggle.focus = () => { themeDocument.activeElement = projectToggle; };
+projectGroup.contains = element => element === projectToggle;
 const appearanceWindow = new Element();
 let afterPageShow;
 appearanceWindow.setTimeout = callback => { afterPageShow = callback; };
@@ -216,6 +226,18 @@ loadTheme({
   setItem: (key, value) => storage.set(key, value),
   removeItem: key => storage.delete(key)
 });
+assert.equal(projectToggle.hidden, false);
+projectToggle.click();
+assert.equal(projectToggle.getAttribute('aria-expanded'), 'true');
+projectGroup.handlers.keydown({key:'Escape'});
+assert.equal(projectToggle.getAttribute('aria-expanded'), 'false');
+assert.equal(themeDocument.activeElement, projectToggle);
+projectToggle.click();
+themeDocument.handlers.click({target:theme});
+assert.equal(projectToggle.getAttribute('aria-expanded'), 'false');
+projectToggle.click();
+projectGroup.handlers.focusout({relatedTarget:theme});
+assert.equal(projectToggle.getAttribute('aria-expanded'), 'false');
 assert.equal(palette.media, 'screen');
 assert.equal(theme.value, 'dark');
 theme.value = 'light';

@@ -13,8 +13,8 @@
     },
     {
       "path": "appearance.css",
-      "sha256": "5c12715c3b9485c8b21abfaa722042c546c3f0a685559501b6946b587b44e043",
-      "bytes": 2127
+      "sha256": "af77ba2754014066b1843e6665b1db8017cf722d40bb05c440820161eb762352",
+      "bytes": 3031
     },
     {
       "path": "archive/kev-known-halves/first.receipt.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "archive.html",
-      "sha256": "58806a48c41c12d48d2067a3e2101820e0e9ccffece3bded06bc93054e9978e0",
-      "bytes": 10428
+      "sha256": "5a5d391a631219dd167f8fddfa20e14fc774421b91b2661231a67319acf7a36e",
+      "bytes": 10924
     },
     {
       "path": "bank-design.zip",
@@ -188,13 +188,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "6bf997034da4a9997b62f1362613df2516f7777fdd64262dd4b6a341f80e5fe5",
-      "bytes": 6606
+      "sha256": "ae42b455985f5f740e52a7c0c4f2d9ff2cc8e1cff2e5f887ce0e9e43524125c9",
+      "bytes": 7119
     },
     {
       "path": "methods.html",
-      "sha256": "a90d8c2a65eba66020c3357423e3b90ba24a94609650312099406171c6010d70",
-      "bytes": 26032
+      "sha256": "b8cbcef38b532b90f33d102014698af564d15abb9a336a3f1af5d6b510acb856",
+      "bytes": 26528
     },
     {
       "path": "MODELS.md",
@@ -218,8 +218,8 @@
     },
     {
       "path": "pilot/index.html",
-      "sha256": "f4bb31ed8a51c7b619ad46c5b45b6a2e55e86049807b4aa0b70895149ed5440d",
-      "bytes": 6048
+      "sha256": "ad39f604e95f1da40c29e6976475eeaf44eb45e14e08542b1e9ec0f01206f860",
+      "bytes": 6547
     },
     {
       "path": "pilot/records.zip",
@@ -393,8 +393,8 @@
     },
     {
       "path": "theme.js",
-      "sha256": "27dfc4b55c20a3ca4baa963083461a62a04b5cfcec5d0340ad9e1b28d4da61da",
-      "bytes": 2134
+      "sha256": "364b946d88d4d780ec75a25570651cab64b2f4a306eba5f18f47031fc8b64f2d",
+      "bytes": 3003
     },
     {
       "path": "timing/collection-clock.json",
@@ -423,8 +423,8 @@
     },
     {
       "path": "word-graphs.html",
-      "sha256": "a09a1f6ef6037dae3a4eb5fcb0206dfdd2f2e5f15132851dce497fdc08f94bfe",
-      "bytes": 9707
+      "sha256": "e88280cc77d112241e855a35570d33558fa167dcc928bae91041d184a756498c",
+      "bytes": 10199
     }
   ]
 }
