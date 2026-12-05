@@ -9,11 +9,19 @@ from pathlib import Path
 
 
 PORTFOLIO = "https://moses-b-alexander.github.io/projects/cincog/"
-RETIRED_PAGES = {
-    "archive.html": "missing-letters/",
-    "methods.html": "missing-letters/methods.html",
-    "pilot/": "missing-letters/",
-    "word-graphs.html": "missing-letters/word-graphs.html",
+MISSING_LETTERS = PORTFOLIO + "missing-letters-probabilities/"
+BENCH = MISSING_LETTERS + "probability-bench.html"
+ATLAS = MISSING_LETTERS + "checkpoint-atlas.html"
+DESTINATIONS = {
+    "index.html": PORTFOLIO,
+    "archive.html": MISSING_LETTERS + "index.html",
+    "pilot/index.html": MISSING_LETTERS + "index.html",
+    "methods.html": MISSING_LETTERS + "methods.html",
+    "word-graphs.html": MISSING_LETTERS + "word-graphs.html",
+    "missing-letters/index.html": MISSING_LETTERS + "index.html",
+    "missing-letters/cases.html": BENCH,
+    "missing-letters/methods.html": MISSING_LETTERS + "methods.html",
+    "missing-letters/word-graphs.html": MISSING_LETTERS + "word-graphs.html",
 }
 
 
@@ -21,23 +29,33 @@ def prepare(source: Path, output: Path) -> None:
     shutil.copytree(source, output)
     for page in output.rglob("*.html"):
         relative = page.relative_to(output).as_posix()
-        if page.name == "index.html":
-            relative = relative.removesuffix("index.html")
-        destination = escape(PORTFOLIO + RETIRED_PAGES.get(relative, relative), quote=True)
-        suffix = "location.search" if relative in RETIRED_PAGES else "location.search + location.hash"
+        destination = escape(DESTINATIONS[relative], quote=True)
+        carry_hash = relative not in {"archive.html", "methods.html", "pilot/index.html"}
+        suffix = "location.search + location.hash" if carry_hash else "location.search"
+        forward = f"location.replace(document.querySelector('link[rel=canonical]').href + {suffix});"
+        fallback = f'<a href="{destination}">Continue to the project</a>'
+        refresh = f'<noscript><meta http-equiv="refresh" content="0;url={destination}"></noscript>'
+        if relative == "missing-letters/cases.html":
+            forward = f"""const hash = location.hash;
+    const atlas = /^#(?:atlas(?:$|-)|a2-)/.test(hash);
+    const target = atlas ? "{ATLAS}" : "{BENCH}";
+    const section = hash === "#atlas" || hash === "#bench" ? "" : hash;
+    location.replace(target + location.search + section);"""
+            fallback = f'<a href="{BENCH}">Probability bench</a> · <a href="{ATLAS}">Checkpoint atlas</a>'
+            refresh = ""
         page.write_text(f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Missing Letter Probabilities</title>
+  <title>Missing Letters Probabilities</title>
   <link rel="canonical" href="{destination}">
-  <script>location.replace(document.querySelector('link[rel="canonical"]').href + {suffix});</script>
-  <noscript><meta http-equiv="refresh" content="0;url={destination}"></noscript>
+  <script>{forward}</script>
+  {refresh}
   <link rel="stylesheet" href="/assets/portfolio/footer.css">
 </head>
 <body>
-  <main><p><a href="{destination}">Continue to the project</a></p></main>
+  <main><p>{fallback}</p></main>
   <footer class="portfolio-footer">© 2026 Moses B. Alexander</footer>
 </body>
 </html>
